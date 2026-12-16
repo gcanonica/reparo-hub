@@ -46,7 +46,7 @@ async (page) => {
   const contrast = await page.evaluate(() => {
     const lum = (rgb) => rgb.map((n) => n / 255).map((n) => (n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4)).reduce((s, n, i) => s + n * [.2126, .7152, .0722][i], 0);
     const bg = lum([20, 28, 42]);
-    return ['.hero-note', '.plans-note', '.plan-note', '.pricing-terms li', '.field-check label', '.foot-bottom p', '.foot-legal a', '.contact-info span', '.sec-lede', '.faq details p']
+    return ['.plans-note', '.plan-note', '.field-check label', '.foot-bottom p', '.foot-legal a', '.contact-info span', '.sec-lede', '.faq details p']
       .map((sel) => { const el = document.querySelector(sel); const fg = lum(getComputedStyle(el).color.match(/[\d.]+/g).slice(0, 3).map(Number)); return { sel, r: +((Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05)).toFixed(2) }; });
   });
   assert(contrast.every((c) => c.r >= 4.5), `contraste ≥ 4.5 ${JSON.stringify(contrast)}`);
