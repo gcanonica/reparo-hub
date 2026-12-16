@@ -15,7 +15,6 @@
 
   <!-- Integração com API da Lista de Espera -->
   <meta name="reparohub-app-url" content="https://app.reparohub.com">
-  <meta name="reparohub-waitlist-endpoint" content="https://app.reparohub.com/api/waitlist">
 
   <link rel="icon" href="assets/reparohub-logo-favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -46,10 +45,13 @@
       <a href="#como-funciona">Como funciona</a>
       <a href="#showcase">O Sistema</a>
       <a href="#recursos">Recursos</a>
+      <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <div class="nav-end">
-      <a class="btn btn-sm btn-light" href="#lista-de-espera">Lista de espera</a>
+      <a class="nav-plans" href="#planos">Planos</a>
+      <a class="btn btn-sm btn-glass" href="https://app.reparohub.com/login" data-reparohub-login>Entrar</a>
+      <a class="btn btn-sm btn-light" href="https://app.reparohub.com/cadastro" data-reparohub-signup>Cadastrar</a>
     </div>
   </header>
 
@@ -59,7 +61,7 @@
       <div class="reveal">
         <a class="badge" href="#lista-de-espera">
           <span class="badge-dot" aria-hidden="true"></span>
-          <span>Em preparação para piloto • <b>Fila para novas oficinas</b></span>
+          <span>ReparoHub • <b>Cadastro de assistências</b></span>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
@@ -75,7 +77,7 @@
       </p>
 
       <div class="cta reveal">
-        <a class="btn btn-lg btn-light" href="#lista-de-espera">Entrar na lista de espera</a>
+        <a class="btn btn-lg btn-light" href="https://app.reparohub.com/cadastro" data-reparohub-signup>Cadastrar minha assistência</a>
         <a class="btn btn-lg btn-glass" href="#como-funciona">Ver o fluxo da OS</a>
       </div>
 
@@ -284,19 +286,19 @@
                   <path d="M 122 156 L 148 156" stroke="rgba(245,158,11,.45)" stroke-dasharray="2 3" stroke-width="1.2"/>
 
                   <!-- Badges táteis de Checklist com respiro seguro até a borda direita (>=40px) -->
-                  <g class="chk-point ok" style="cursor: pointer;" transform="translate(150, 56)">
+                  <g class="chk-point ok" transform="translate(150, 56)">
                     <rect width="156" height="32" rx="9" fill="rgba(20,184,166,.12)" stroke="rgba(20,184,166,.35)" stroke-width="1"/>
                     <circle cx="16" cy="16" r="5" fill="var(--teal)"/>
                     <text class="sx-txt-mono" x="30" y="20" fill="#fff" font-weight="500">✓ Tela Touch OK</text>
                   </g>
 
-                  <g class="chk-point ok" style="cursor: pointer;" transform="translate(150, 98)">
+                  <g class="chk-point ok" transform="translate(150, 98)">
                     <rect width="156" height="32" rx="9" fill="rgba(20,184,166,.12)" stroke="rgba(20,184,166,.35)" stroke-width="1"/>
                     <circle cx="16" cy="16" r="5" fill="var(--teal)"/>
                     <text class="sx-txt-mono" x="30" y="20" fill="#fff" font-weight="500">✓ Câmera Frontal</text>
                   </g>
 
-                  <g class="chk-point" style="cursor: pointer;" transform="translate(150, 140)">
+                  <g class="chk-point" transform="translate(150, 140)">
                     <rect width="156" height="32" rx="9" fill="rgba(245,158,11,.10)" stroke="rgba(245,158,11,.35)" stroke-width="1"/>
                     <circle cx="16" cy="16" r="5" fill="var(--amber)"/>
                     <text class="sx-txt-mono" x="30" y="20" fill="#fde68a" font-weight="500">! Conector USB-C</text>
@@ -329,13 +331,9 @@
                   <text class="sx-txt-mono" x="35" y="98" fill="var(--dim)">Peça + mão de obra • Link público</text>
                   <text class="sx-txt-mono" x="35" y="126" font-size="20" font-weight="600" fill="var(--green)">R$ 280,00</text>
 
-                  <g id="sx-btn-approve" style="cursor: pointer;" transform="translate(35, 146)">
+                  <g transform="translate(35, 146)">
                     <rect width="230" height="38" rx="10" fill="var(--green)"/>
                     <text x="44" y="24" font-family="var(--ui)" font-size="12.5" font-weight="600" fill="#040406">✓ Aprovar orçamento</text>
-                  </g>
-                  <g id="sx-approved-badge" style="display: none;" transform="translate(35, 146)">
-                    <rect width="230" height="38" rx="10" fill="#13241b" stroke="var(--green)" stroke-width="1.2"/>
-                    <text x="24" y="24" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--green)">✓ Resposta registrada na OS</text>
                   </g>
                 </svg>
               </div>
@@ -524,87 +522,68 @@
       </ol>
     </section>
 
-    <!-- Seção Lista de Espera (Formulário Funcional) -->
+    <!-- Planos e preços (decisão do Gustavo em 15/12/2026) -->
+    <section class="section" id="planos" aria-labelledby="pricing-title">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><i aria-hidden="true"></i>Planos</p>
+        <h2 id="pricing-title">Um plano. Você escolhe o período.</h2>
+        <p class="sec-lede">Comece com 14 dias grátis. Depois, continue no período que fizer mais sentido para a sua assistência. O plano é o mesmo; muda só a forma de pagar.</p>
+      </header>
+
+      <ul class="plans reveal">
+        <li class="plan">
+          <h3>Mensal</h3>
+          <p class="plan-price"><strong>R$ 79,90</strong><span>/mês</span></p>
+          <p class="plan-note">Cobrança a cada mês.</p>
+        </li>
+        <li class="plan">
+          <h3>Trimestral</h3>
+          <p class="plan-price"><strong>R$ 199,90</strong><span>/trimestre</span></p>
+          <p class="plan-note">Equivale a cerca de R$ 66,63/mês. <b>Economize 16%.</b></p>
+        </li>
+        <li class="plan is-best">
+          <h3>Anual</h3>
+          <p class="plan-tag">Melhor custo-benefício</p>
+          <p class="plan-price"><strong>R$ 699,90</strong><span>/ano</span></p>
+          <p class="plan-note">Equivale a cerca de R$ 58,33/mês. <b>Economize 27%.</b></p>
+        </li>
+      </ul>
+
+      <div class="plans-foot reveal">
+        <a class="btn btn-lg btn-light" href="https://app.reparohub.com/cadastro" data-reparohub-signup>Cadastrar minha assistência</a>
+        <p>14 dias grátis, contados a partir do pedido de cadastro, sem cartão. O acesso é liberado depois da configuração da assistência.</p>
+        <p>Pagamento por cartão de crédito; PIX Automático assim que disponível. Renovação automática. Cancele quando quiser: o acesso continua até o fim do período pago.</p>
+      </div>
+    </section>
+
+    <!-- Seção de cadastro (fluxo de autocadastro no app) -->
     <section class="section" id="lista-de-espera" aria-labelledby="waitlist-title">
       <div class="waitlist-wrap reveal">
         <div class="waitlist-intro">
-          <p class="eyebrow"><i aria-hidden="true"></i>Acesso Antecipado</p>
+          <p class="eyebrow"><i aria-hidden="true"></i>Cadastro de assistência</p>
           <h2 id="waitlist-title">Vamos organizar a rotina da sua assistência?</h2>
-          <p>O ReparoHub está em preparação para as primeiras turmas piloto com novas oficinas. Cadastre-se na lista de espera para receber o convite.</p>
+          <p>Inicie o cadastro da sua assistência no ReparoHub. A solicitação não libera o acesso imediatamente.</p>
           <ul class="waitlist-perks">
             <li>
               <svg class="i" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-              Condições especiais para oficinas piloto
+              Organize ordens de serviço e atendimentos
             </li>
             <li>
               <svg class="i" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-              Apoio direto na configuração inicial da oficina
+              Tenha informações da sua assistência em um só lugar
             </li>
             <li>
               <svg class="i" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-              Contato direto via WhatsApp, sem intermediários
+              Receba informações sobre a continuidade do cadastro
             </li>
           </ul>
         </div>
 
-        <form class="waitlist-form" id="waitlist-form" aria-describedby="waitlist-status">
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="waitlist-name">Seu nome</label>
-              <input id="waitlist-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Ex: Rodrigo Silva" required>
-            </div>
-            <div class="form-field">
-              <label for="waitlist-workshop">Nome da assistência</label>
-              <input id="waitlist-workshop" name="workshop" type="text" autocomplete="organization" maxlength="120" placeholder="Ex: InfoTech Reparos" required>
-            </div>
-            <div class="form-field">
-              <label for="waitlist-city">Cidade</label>
-              <input id="waitlist-city" name="city" type="text" autocomplete="address-level2" maxlength="80" placeholder="Ex: Campinas" required>
-            </div>
-            <div class="form-field">
-              <label for="waitlist-state">UF</label>
-              <select id="waitlist-state" name="state" autocomplete="address-level1" required>
-                <option value="" selected disabled>Selecione</option>
-                <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="waitlist-whatsapp">WhatsApp</label>
-              <input id="waitlist-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="(00) 00000-0000" required>
-            </div>
-            <div class="form-field">
-              <label for="waitlist-email">E-mail <span>(opcional)</span></label>
-              <input id="waitlist-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="contato@oficina.com.br">
-            </div>
-            <div class="form-field full">
-              <label for="waitlist-volume">Volume mensal de ordens de serviço</label>
-              <select id="waitlist-volume" name="monthlyServiceOrderVolume" required>
-                <option value="" selected disabled>Selecione a faixa aproximada</option>
-                <option value="up_to_20">Até 20 OS / mês</option>
-                <option value="21_50">21 a 50 OS / mês</option>
-                <option value="51_100">51 a 100 OS / mês</option>
-                <option value="101_300">101 a 300 OS / mês</option>
-                <option value="over_300">Mais de 300 OS / mês</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Campo invisível honeypot anti-spam -->
-          <div style="display:none;" aria-hidden="true">
-            <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <label class="form-consent">
-            <input name="privacyConsent" type="checkbox" required>
-            <span>Autorizo o uso destes dados para inclusão na lista de espera e contato sobre o ReparoHub. Consulte nossa <a href="https://app.reparohub.com/privacidade" data-reparohub-privacy-link target="_blank" rel="noopener">Política de Privacidade</a>.</span>
-          </label>
-
-          <button class="btn btn-lg btn-light" type="submit" style="width: 100%; margin-top: 10px;">
-            Garantir vaga na lista de espera
-          </button>
-
-          <p class="form-status" id="waitlist-status" role="status" aria-live="polite" aria-atomic="true"></p>
-        </form>
+        <div class="waitlist-form">
+          <p>Crie sua conta e confirme seu e-mail para enviar os dados da assistência.</p>
+          <a class="btn btn-lg btn-light" href="https://app.reparohub.com/cadastro" data-reparohub-signup>Cadastrar minha assistência</a>
+          <p>O acesso será disponibilizado após a configuração da assistência.</p>
+        </div>
       </div>
     </section>
 
@@ -619,7 +598,23 @@
       <div class="faq reveal">
         <details>
           <summary>Já posso usar o ReparoHub na minha assistência hoje?</summary>
-          <p>Estamos concluindo os testes e a preparação da operação em nuvem para abrir a rodada de pilotos com novas oficinas. Cadastre-se na lista de espera acima para receber o convite.</p>
+          <p>Estamos preparando o acesso para novas assistências. Clique em “Cadastrar minha assistência” acima para começar.</p>
+        </details>
+        <details>
+          <summary>Como funciona o teste grátis?</summary>
+          <p>Você usa o ReparoHub por 14 dias grátis, contados a partir do pedido de cadastro (no mínimo 3 dias após a liberação do acesso), sem cartão. Ao fim do teste não há cobrança automática: para continuar, a assistência escolhe um período: mensal, trimestral ou anual. Os valores estão na seção <a href="#planos">Planos</a>.</p>
+        </details>
+        <details>
+          <summary>Quais são as formas de pagamento?</summary>
+          <p>Cartão de crédito; PIX Automático assim que disponível. A assinatura renova automaticamente ao fim de cada período.</p>
+        </details>
+        <details>
+          <summary>O que acontece se eu não pagar?</summary>
+          <p>Há 7 dias de tolerância com acesso normal. Depois disso, o sistema fica somente leitura: você continua consultando suas informações, mas não registra novas. Seus dados não são apagados.</p>
+        </details>
+        <details>
+          <summary>Posso cancelar?</summary>
+          <p>Sim, quando quiser. O acesso continua até o fim do período já pago.</p>
         </details>
         <details>
           <summary>Para quem o ReparoHub foi pensado?</summary>
@@ -634,12 +629,8 @@
           <p>Sim. Cada pessoa entra por convite com papel definido (Proprietário, Administrador ou Técnico). O técnico acompanha ordens de serviço, agenda e estoque sem acessar o módulo financeiro.</p>
         </details>
         <details>
-          <summary>Os dados da minha oficina ficam misturados com outras?</summary>
-          <p>Não. Cada assistência opera em um ambiente isolado, com seus próprios clientes, ordens de serviço, estoque, equipe e cópia de dados em JSON, além de exportação financeira em CSV.</p>
-        </details>
-        <details>
-          <summary>Qual será o preço e modelo de cobrança?</summary>
-          <p>O modelo comercial está em definição para a abertura dos pilotos, pensado para caber na rotina de oficinas pequenas e médias sem cobrança surpresa.</p>
+          <summary>Meus dados ficam separados de outras oficinas?</summary>
+          <p>Cada assistência opera em um ambiente isolado, com seus próprios clientes, ordens de serviço, estoque, equipe e cópia de dados em JSON, além de exportação financeira em CSV. A equipe entra por convite, com papel definido.</p>
         </details>
       </div>
     </section>
@@ -665,14 +656,18 @@
         </div>
         <div>
           <h3>Oficinas</h3>
-          <a href="#lista-de-espera">Lista de Espera</a>
+          <a href="#planos">Planos</a>
+          <a href="#lista-de-espera">Cadastro</a>
+          <a href="https://app.reparohub.com/login" data-reparohub-login>Entrar</a>
           <a href="https://app.reparohub.com/privacidade" data-reparohub-privacy-link target="_blank" rel="noopener">Privacidade</a>
+          <a href="https://app.reparohub.com/termos" data-reparohub-terms target="_blank" rel="noopener">Termos de uso</a>
         </div>
       </nav>
     </div>
     <div class="foot-bottom">
       <span>ReparoHub &copy; 2026. Todos os direitos reservados.</span>
-      <span>Plataforma de gestão em fase de preparação para novas oficinas.</span>
+      <span>Gestão para assistências técnicas, do balcão à entrega.</span>
+      <span>34.259.817 GUSTAVO CANONICA DA SILVEIRA · CNPJ 34.259.817/0001-09 · Rua Doutor Zoni, 208, Centro, Rio Branco do Sul/PR, CEP 83540-120 · <a href="mailto:contato@reparohub.com">contato@reparohub.com</a></span>
     </div>
   </footer>
 </body>

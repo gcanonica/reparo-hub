@@ -124,6 +124,8 @@ svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-widt
 .nav-links a { padding: 8px 14px; border-radius: 99px; color: var(--muted); font-size: 14px; text-decoration: none; transition: color .2s, background .2s; }
 .nav-links a:hover { color: var(--text); background: var(--glass); }
 .nav-end { display: flex; align-items: center; gap: 6px; }
+.nav-plans { display: none; padding: 8px 10px; border-radius: 99px; color: var(--muted); font-size: 14px; text-decoration: none; }
+.nav-plans:hover { color: var(--text); background: var(--glass); }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -227,6 +229,28 @@ h2 { font-weight: 400; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; l
 .step h3 { font-weight: 500; font-size: 18px; letter-spacing: -.02em; margin-top: 18px; }
 .step p { color: var(--muted); font-size: 14px; margin-top: 8px; line-height: 1.5; }
 
+/* ---------- planos ---------- */
+.plans { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+.plan {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 24px 26px; border-radius: 26px;
+  background: linear-gradient(180deg, rgba(20,28,42,.78), rgba(10,14,22,.84));
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.plan.is-best { box-shadow: inset 0 0 0 1.5px var(--cyan), 0 30px 80px -40px rgba(6,182,212,.45); }
+.plan h3 { font: 13px var(--mono); color: var(--teal); text-transform: uppercase; letter-spacing: .12em; font-weight: 400; }
+.plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.plan-price strong { font-weight: 500; font-size: clamp(32px, 3.6vw, 42px); letter-spacing: -.04em; line-height: 1.1; }
+.plan-price span { color: var(--muted); font-size: 15px; }
+.plan-note { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.plan-note b { color: var(--text); font-weight: 500; }
+.plan-tag {
+  order: -1; /* fica depois do h3 no DOM, mas aparece acima dele */
+  align-self: flex-start; padding: 4px 12px; border-radius: 99px; font: 12px var(--mono);
+  color: #04131a; background: var(--cyan);
+}
+.plans-foot { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 32px; text-align: center; }
+.plans-foot p { color: var(--muted); font-size: 14.5px; max-width: 560px; }
+
 /* ---------- waitlist section (lista de espera) ---------- */
 .waitlist-wrap {
   display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 70px); align-items: start;
@@ -241,27 +265,6 @@ h2 { font-weight: 400; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; l
 .waitlist-perks svg { width: 16px; height: 16px; color: var(--green); flex: none; }
 
 .waitlist-form { display: flex; flex-direction: column; gap: 16px; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.form-field { display: flex; flex-direction: column; gap: 6px; }
-.form-field.full { grid-column: 1 / -1; }
-.form-field label { font: 12.5px var(--mono); color: var(--muted); }
-.form-field label span { color: var(--dim); }
-.form-field input, .form-field select {
-  height: 44px; padding: 0 14px; border-radius: 12px; border: 0; outline: none;
-  background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line2);
-  color: var(--text); font: 14.5px var(--ui); transition: box-shadow .2s, background .2s;
-}
-.form-field input:focus, .form-field select:focus {
-  background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px var(--cyan);
-}
-.form-field select option { background: #0c1018; color: var(--text); }
-
-.form-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--dim); line-height: 1.4; margin-top: 4px; }
-.form-consent input[type="checkbox"] { margin-top: 2px; accent-color: var(--blue); }
-.form-consent a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
-.form-status { font: 13.5px var(--mono); min-height: 20px; }
-.form-status.is-success { color: var(--green); }
-.form-status.is-error { color: #f87171; }
 
 /* ---------- faq ---------- */
 .faq { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
@@ -288,12 +291,12 @@ h2 { font-weight: 400; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; l
 .foot-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
 .foot-brand p { color: var(--muted); font-size: 14px; margin-top: 12px; max-width: 320px; }
 .foot-cols { display: flex; gap: clamp(40px, 8vw, 100px); }
-.foot-cols h3 { font: 12px var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; font-weight: 400; }
+.foot-cols h3 { font: 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; font-weight: 400; }
 .foot-cols a { display: block; color: var(--muted); text-decoration: none; font-size: 14.5px; padding: 4px 0; transition: color .2s; }
 .foot-cols a:hover { color: var(--text); }
 .foot-bottom {
   display: flex; justify-content: space-between; gap: 12px 30px; flex-wrap: wrap;
-  margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13.5px;
+  margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px;
 }
 .foot-bottom a { color: var(--muted); }
 .foot-bottom a:hover { color: var(--text); }
@@ -309,15 +312,19 @@ h2 { font-weight: 400; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; l
 @media (max-width: 980px) {
   .nav-links { display: none; }
   .nav-end { margin-left: auto; }
+  .nav-plans { display: inline-flex; }
   .steps { grid-template-columns: 1fr 1fr; }
   .waitlist-wrap { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .steps { grid-template-columns: 1fr; }
-  .form-grid { grid-template-columns: 1fr; }
   .foot-bottom { flex-direction: column; }
 }
 @media (max-width: 440px) {
+  .nav .brand-name { display: none; }
+  .nav-end .btn-sm { padding: 0 12px; }
+  .nav-plans { padding: 8px 6px; }
   .cta { width: 100%; }
   .cta .btn { flex: 1 1 100%; }
 }

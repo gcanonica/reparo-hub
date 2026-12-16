@@ -100,6 +100,9 @@
   .sx-stage { position: relative; inset: auto; padding: 40px 10px 4px; }
   .sx-tilt { height: auto; transform: none; }
   .card-txt { padding: 4px 20px 22px; }
+  /* Cenas largas (600px) e textos de 6-7px ficariam ilegíveis no celular. */
+  .sx-vis:has(svg[viewBox="0 0 600 240"]) { display: none; }
+  .sx-svg text[font-size="6.5"], .sx-svg text[font-size="7"] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

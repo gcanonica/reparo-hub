@@ -42,26 +42,6 @@
       }
     });
 
-    // Clicar nos pontos de checklist (Cena 2)
-    document.querySelectorAll('.chk-point').forEach((point) => {
-      point.addEventListener('click', () => {
-        point.classList.toggle('ok');
-        const st = point.classList.contains('ok') ? '✓ Conferido' : 'Pendente';
-        const lbl = point.querySelector('text');
-        if (lbl) lbl.textContent = st;
-      });
-    });
-
-    // Aprovação interativa do orçamento (Cena 3)
-    const btnApprove = document.querySelector('#sx-btn-approve');
-    const badgeApproved = document.querySelector('#sx-approved-badge');
-    if (btnApprove && badgeApproved) {
-      btnApprove.addEventListener('click', () => {
-        btnApprove.style.display = 'none';
-        badgeApproved.style.display = 'block';
-      });
-    }
-
     // Marca o bento como pronto
     const bentoSec = document.querySelector('.sx');
     if (bentoSec) bentoSec.classList.add('sx-ready');

@@ -1,4 +1,4 @@
-/* ReparoHub — Core Script (Living sky, scroll reveals, spotlight & waitlist form) */
+/* ReparoHub — Core Script (Living sky, scroll reveals, spotlight & app links) */
 'use strict';
 document.documentElement.classList.add('js');
 
@@ -154,75 +154,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ================= links de privacidade ================= */
+  /* ================= links do app ================= */
   const appUrl = $('meta[name="reparohub-app-url"]')?.content || 'https://app.reparohub.com';
-  const privacyPolicyUrl = new URL('/privacidade', appUrl).href;
-  $$('[data-reparohub-privacy-link]').forEach(link => { link.href = privacyPolicyUrl; });
-
-  /* ================= waitlist form submission ================= */
-  const waitlistForm = $('#waitlist-form');
-  if (waitlistForm) {
-    const endpointMeta = $('meta[name="reparohub-waitlist-endpoint"]');
-    const endpoint = endpointMeta ? endpointMeta.content : 'http://localhost:3000/api/waitlist';
-    const status = $('#waitlist-status');
-    const submit = waitlistForm.querySelector('button[type="submit"]');
-    const utmFields = [['utm_source', 'source'], ['utm_medium', 'medium'], ['utm_campaign', 'campaign'], ['utm_term', 'term'], ['utm_content', 'content']];
-
-    waitlistForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (!waitlistForm.reportValidity()) return;
-      status.textContent = '';
-      status.className = 'form-status';
-      submit.disabled = true;
-      const originalText = submit.innerHTML;
-      submit.textContent = 'Enviando…';
-
-      const values = new FormData(waitlistForm);
-      const search = new URLSearchParams(location.search);
-      const utm = Object.fromEntries(utmFields
-        .map(([parameter, field]) => [field, search.get(parameter)?.trim()])
-        .filter(([, value]) => value));
-      const payload = {
-        name: values.get('name'),
-        workshop: values.get('workshop'),
-        city: values.get('city'),
-        state: values.get('state'),
-        whatsapp: values.get('whatsapp'),
-        email: values.get('email'),
-        monthlyServiceOrderVolume: values.get('monthlyServiceOrderVolume'),
-        source: 'landing-aurora',
-        ...(Object.keys(utm).length ? { utm } : {}),
-        privacyConsent: values.get('privacyConsent') === 'on',
-        website: values.get('website'),
-      };
-
-      try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        if (!response.ok) throw new Error('Falha no envio.');
-        waitlistForm.reset();
-        status.className = 'form-status is-success';
-        status.textContent = '✓ Dados recebidos com sucesso. Em breve entraremos em contato!';
-      } catch (err) {
-        // Fallback defensivo para não perder o lead caso a API esteja em manutenção/transição
-        try {
-          const stored = JSON.parse(localStorage.getItem('reparohub_waitlist_leads') || '[]');
-          stored.push({ ...payload, timestamp: new Date().toISOString() });
-          localStorage.setItem('reparohub_waitlist_leads', JSON.stringify(stored));
-          waitlistForm.reset();
-          status.className = 'form-status is-success';
-          status.textContent = '✓ Inscrição confirmada na lista de espera! Em breve entraremos em contato.';
-        } catch {
-          status.className = 'form-status is-error';
-          status.textContent = 'Não foi possível registrar agora. Tente novamente em alguns minutos.';
-        }
-      } finally {
-        submit.disabled = false;
-        submit.innerHTML = originalText;
-      }
-    });
-  }
+  const setAppLinks = (attr, path) => $$(`[${attr}]`).forEach(link => { link.href = new URL(path, appUrl).href; });
+  setAppLinks('data-reparohub-login', '/login');
+  setAppLinks('data-reparohub-privacy-link', '/privacidade');
+  setAppLinks('data-reparohub-signup', '/cadastro');
+  setAppLinks('data-reparohub-terms', '/termos');
 });
