@@ -279,7 +279,8 @@ h2 { font-weight: 400; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; l
 }
 .plan-cta { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 14px; }
 .plan-cta .btn { width: 100%; }
-.plan-micro { color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; }
+.plans-note { margin: 28px auto 0; max-width: 640px; color: var(--muted); font-size: 15px; line-height: 1.6; text-align: center; }
+.plans-note b { color: var(--text, #fff); font-weight: 600; }
 
 .included {
   margin-top: 20px; padding: 26px 28px; border-radius: 26px;
@@ -456,7 +457,6 @@ h2 { font-weight: 400; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; l
   .step p, .trust p, .plan-note, .pricing-terms li, .included li { font-size: 15px; }
   .plan { padding: 24px 20px 20px; }
   .plan-cta .btn { height: 50px; }
-  .plan-micro { font-size: 14px; }
   .included { padding: 22px 20px; }
   .faq summary { padding: 18px 20px; min-height: 56px; }
   .faq details p { padding: 0 20px 20px; }

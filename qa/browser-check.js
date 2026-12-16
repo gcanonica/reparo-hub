@@ -31,9 +31,9 @@ async (page) => {
   const headings = await page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,h4')].map((h) => +h.tagName[1]));
   assert(headings.filter((l) => l === 1).length === 1 && headings.every((l, i) => i === 0 || l <= headings[i - 1] + 1), 'um h1 e sem saltos de nível');
 
-  // Links de cadastro com plano e modo
+  // Links de cadastro com o plano escolhido (teste ou assinatura é escolhido no app)
   const signups = await page.$$eval('[data-reparohub-signup]', (as) => as.map((a) => a.href));
-  const expected = ['mensal', 'trimestral', 'anual'].flatMap((p) => ['teste', 'assinar'].map((m) => `https://app.reparohub.com/cadastro?plano=${p}&modo=${m}`));
+  const expected = ['mensal', 'trimestral', 'anual'].map((p) => `https://app.reparohub.com/cadastro?plano=${p}`);
   assert(JSON.stringify(signups) === JSON.stringify(expected), `CTAs de plano: ${signups.join(' | ')}`);
 
   // Seção ativa no menu
@@ -46,7 +46,7 @@ async (page) => {
   const contrast = await page.evaluate(() => {
     const lum = (rgb) => rgb.map((n) => n / 255).map((n) => (n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4)).reduce((s, n, i) => s + n * [.2126, .7152, .0722][i], 0);
     const bg = lum([20, 28, 42]);
-    return ['.hero-note', '.plan-micro', '.plan-note', '.pricing-terms li', '.field-check label', '.foot-bottom p', '.foot-legal a', '.contact-info span', '.sec-lede', '.faq details p']
+    return ['.hero-note', '.plans-note', '.plan-note', '.pricing-terms li', '.field-check label', '.foot-bottom p', '.foot-legal a', '.contact-info span', '.sec-lede', '.faq details p']
       .map((sel) => { const el = document.querySelector(sel); const fg = lum(getComputedStyle(el).color.match(/[\d.]+/g).slice(0, 3).map(Number)); return { sel, r: +((Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05)).toFixed(2) }; });
   });
   assert(contrast.every((c) => c.r >= 4.5), `contraste ≥ 4.5 ${JSON.stringify(contrast)}`);
