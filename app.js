@@ -126,9 +126,78 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ================= nav & reveals ================= */
   const nav = $('#nav');
-  const onScroll = () => nav && nav.classList.toggle('scrolled', scrollY > 30);
+  const navLinks = $$('.nav-links a[href^="#"]');
+  const spyTargets = navLinks.map((a) => $(a.hash)).filter(Boolean);
+  const onScroll = () => {
+    if (nav) nav.classList.toggle('scrolled', scrollY > 30);
+    // Seção ativa: a que cruzou 40% da viewport por último (ou a última, no fim da página)
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    let current = atEnd ? spyTargets[spyTargets.length - 1] : null;
+    if (!atEnd) for (const s of spyTargets) if (s.getBoundingClientRect().top <= innerHeight * .4) current = s;
+    for (const a of navLinks) {
+      if (current && a.hash === `#${current.id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ================= menu móvel (disclosure com foco preso e Escape) ================= */
+  const toggle = $('.nav-toggle');
+  const menu = $('#mobile-menu');
+  if (toggle && menu) {
+    const focusables = () => [toggle, ...$$('a', menu)];
+    const setMenu = (open, returnFocus) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      if (open) $('a', menu).focus();
+      else if (returnFocus) toggle.focus();
+    };
+    toggle.addEventListener('click', () => setMenu(menu.hidden, true));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') { setMenu(false, true); return; }
+      if (e.key !== 'Tab') return;
+      const items = focusables();
+      const i = items.indexOf(document.activeElement);
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+      e.preventDefault();
+      items[next].focus();
+    });
+    document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !nav.contains(e.target)) setMenu(false); });
+    matchMedia('(min-width: 981px)').addEventListener('change', (e) => e.matches && setMenu(false));
+  }
+
+  /* ================= tour móvel: pontos acompanham a rolagem ================= */
+  const track = $('.m-tour-track');
+  if (track) {
+    const dots = $$('.m-tour-dots a');
+    const slides = $$('li', track);
+    dots.forEach((dot, i) => dot.addEventListener('click', (e) => {
+      e.preventDefault();
+      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }));
+    let tick = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(tick);
+      tick = requestAnimationFrame(() => {
+        const i = Math.round(track.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft));
+        dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      });
+    }, { passive: true });
+  }
+
+  /* ================= CTA fixo no celular ================= */
+  const mCta = $('#m-cta');
+  if (mCta && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+      mCta.classList.toggle('is-hidden', visible.size > 0);
+    });
+    ['#top', '#precos', '#contato', '.foot'].forEach((s) => $(s) && io.observe($(s)));
+  }
 
   const reveals = $$('.reveal');
   const groups = new Map();
@@ -146,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } else reveals.forEach((el) => el.classList.add('in'));
 
   // Spotlight do mouse nos cards do bento
-  for (const card of $$('.sx-card, .step, .waitlist-wrap')) {
+  for (const card of $$('.sx-card, .step')) {
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -159,6 +228,105 @@ document.addEventListener('DOMContentLoaded', () => {
   const setAppLinks = (attr, path) => $$(`[${attr}]`).forEach(link => { link.href = new URL(path, appUrl).href; });
   setAppLinks('data-reparohub-login', '/login');
   setAppLinks('data-reparohub-privacy-link', '/privacidade');
-  setAppLinks('data-reparohub-signup', '/cadastro');
   setAppLinks('data-reparohub-terms', '/termos');
+  // Cadastro leva plano e modo escolhidos: /cadastro?plano=mensal|trimestral|anual&modo=teste|assinar
+  $$('[data-reparohub-signup]').forEach((link) => {
+    const url = new URL('/cadastro', appUrl);
+    if (link.dataset.plano) url.searchParams.set('plano', link.dataset.plano);
+    if (link.dataset.modo) url.searchParams.set('modo', link.dataset.modo);
+    link.href = url.href;
+  });
+
+  /* ================= formulário de contato ================= */
+  const form = $('#contact-form');
+  if (form) {
+    const f = form.elements;
+    const status = $('#contact-status');
+    const submit = $('button[type="submit"]', form);
+    const EMAIL = 'contato@reparohub.com';
+    const rules = {
+      nome: (v) => v.length >= 2 || 'Informe seu nome.',
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Informe um e-mail válido.',
+      whatsapp: (v) => !v || /^\d{10,13}$/.test(v.replace(/\D/g, '')) || 'Informe DDD e número, ou deixe em branco.',
+      mensagem: (v) => v.length >= 10 || 'Escreva pelo menos 10 caracteres.',
+      politicaLida: (_, el) => el.checked || 'Confirme que leu a Política de Privacidade.',
+    };
+    let tried = false;
+    const check = (name) => {
+      const el = f[name];
+      const res = rules[name](el.value.trim(), el);
+      const ok = res === true;
+      if (ok) el.removeAttribute('aria-invalid');
+      else el.setAttribute('aria-invalid', 'true');
+      $(`#${el.getAttribute('aria-describedby')}`).textContent = ok ? '' : res;
+      return ok;
+    };
+    const setStatus = (kind, text, mailto) => {
+      status.className = `form-status is-${kind}`;
+      status.textContent = text;
+      if (mailto) {
+        const a = document.createElement('a');
+        a.href = mailto;
+        a.textContent = EMAIL;
+        status.append(a, '.');
+      }
+    };
+    for (const name of Object.keys(rules)) {
+      // Revalida enquanto digita (não no blur): o erro sumindo no blur desloca o layout sob o clique seguinte
+      f[name].addEventListener('input', () => tried && check(name));
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      tried = true;
+      const invalid = Object.keys(rules).filter((name) => !check(name));
+      if (invalid.length) {
+        setStatus('error', 'Revise os campos destacados.');
+        f[invalid[0]].focus();
+        return;
+      }
+      const payload = {
+        nome: f.nome.value.trim(),
+        email: f.email.value.trim(),
+        whatsapp: f.whatsapp.value.trim(),
+        mensagem: f.mensagem.value.trim(),
+        politicaLida: true,
+        website: f.website.value,
+        origem: 'landing',
+      };
+      const done = () => {
+        form.reset();
+        tried = false;
+        setStatus('ok', 'Mensagem enviada. Respondemos em até 2 dias úteis.');
+      };
+      if (payload.website) return done(); // honeypot preenchido: finge sucesso e não envia
+
+      submit.disabled = true;
+      submit.textContent = 'Enviando…';
+      setStatus('info', 'Enviando mensagem…');
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      try {
+        const res = await fetch(new URL('/api/public/contact', appUrl).href, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        done();
+      } catch {
+        // Endpoint indisponível (rede, 404, 5xx): mensagem preservada no formulário e e-mail como alternativa
+        const subject = encodeURIComponent(`Contato pelo site: ${payload.nome}`);
+        const body = encodeURIComponent(`${payload.mensagem}
+
+${payload.nome} · ${payload.email}${payload.whatsapp ? ` · ${payload.whatsapp}` : ''}`);
+        setStatus('error', 'Não foi possível enviar agora. Sua mensagem continua no formulário; você também pode escrever para ', `mailto:${EMAIL}?subject=${subject}&body=${body}`);
+      } finally {
+        clearTimeout(timer);
+        submit.disabled = false;
+        submit.textContent = 'Enviar mensagem';
+      }
+    });
+  }
 });

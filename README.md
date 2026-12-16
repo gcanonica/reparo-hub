@@ -23,7 +23,7 @@ python -m http.server 4387 --bind 127.0.0.1 --directory E:\Sites\reparo-hub
 - `assets/media/README.md`: seleção e função das mídias na página.
 - `qa/browser-check.js`: verificação reproduzível pelo Playwright CLI.
 
-Tema inicial automático; escolher claro ou escuro grava somente a preferência local. Voltar ao automático remove a escolha fixa. Nenhum formulário, analytics, cookie ou serviço externo foi adicionado.
+Redesign de 16/12/2026 (`app.js`, `styles.css`): seção Preços (`#precos`) com CTAs `${appUrl}/cadastro?plano=mensal|trimestral|anual&modo=teste|assinar` (meta `reparohub-app-url` + `data-plano`/`data-modo`), menu móvel, tour móvel de telas, CTA fixo no celular e formulário de contato (`#contato`) que envia `POST ${appUrl}/api/public/contact` com JSON `{ nome, email, whatsapp, mensagem, politicaLida, website, origem }` (`website` é honeypot). Se o endpoint falhar, a mensagem fica no formulário e o e-mail aparece como alternativa. Sem analytics, cookie ou localStorage.
 
 ## Conteúdo e limites
 

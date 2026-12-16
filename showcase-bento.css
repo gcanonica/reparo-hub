@@ -96,13 +96,13 @@
 @media (max-width: 720px) {
   .bento { grid-template-columns: 1fr; }
   .span-2, .span-3, .span-4 { grid-column: auto; }
-  .sx-vis { height: auto; min-height: 220px; }
-  .sx-stage { position: relative; inset: auto; padding: 40px 10px 4px; }
-  .sx-tilt { height: auto; transform: none; }
-  .card-txt { padding: 4px 20px 22px; }
-  /* Cenas largas (600px) e textos de 6-7px ficariam ilegíveis no celular. */
-  .sx-vis:has(svg[viewBox="0 0 600 240"]) { display: none; }
-  .sx-svg text[font-size="6.5"], .sx-svg text[font-size="7"] { display: none; }
+  .bento { gap: 12px; }
+  .sx-card { border-radius: 22px; }
+  /* Celular: cenas SVG reduzidas ficam ilegíveis; os cards viram texto e o tour móvel (.m-tour) mostra as telas reais. */
+  .sx-vis, .sx-sw { display: none; }
+  .card-txt { padding: 22px 20px; }
+  .sx-card h3 { font-size: 18px; }
+  .sx-card p { font-size: 15px; line-height: 1.6; }
 }
 
 @media (prefers-reduced-motion: reduce) {

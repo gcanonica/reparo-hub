@@ -13,7 +13,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#040406">
 
-  <!-- Integração com API da Lista de Espera -->
+  <link rel="canonical" href="https://reparohub.com/">
+
+  <!-- URL do app: cadastro (plano/modo), login, páginas legais e /api/public/contact -->
   <meta name="reparohub-app-url" content="https://app.reparohub.com">
 
   <link rel="icon" href="assets/reparohub-logo-favicon.svg" type="image/svg+xml">
@@ -42,44 +44,52 @@
       <span class="brand-name">Reparo<span>Hub</span></span>
     </a>
     <nav class="nav-links" aria-label="Navegação principal">
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#showcase">O Sistema</a>
       <a href="#recursos">Recursos</a>
-      <a href="#planos">Planos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#precos">Preços</a>
       <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
     </nav>
     <div class="nav-end">
-      <a class="nav-plans" href="#planos">Planos</a>
-      <a class="btn btn-sm btn-glass" href="https://app.reparohub.com/login" data-reparohub-login>Entrar</a>
-      <a class="btn btn-sm btn-light" href="https://app.reparohub.com/cadastro" data-reparohub-signup>Cadastrar</a>
+      <a class="btn btn-sm btn-glass nav-login" href="https://app.reparohub.com/login" data-reparohub-login>Entrar</a>
+      <a class="btn btn-sm btn-light nav-trial" href="#precos">Testar grátis</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-toggle-close" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+      <a href="#recursos">Recursos</a>
+      <a href="#precos">Preços</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+      <a href="https://app.reparohub.com/login" data-reparohub-login>Entrar</a>
+    </nav>
   </header>
 
   <main id="conteudo">
     <!-- Hero Section -->
     <section class="hero" id="top">
       <div class="reveal">
-        <a class="badge" href="#lista-de-espera">
+        <a class="badge" href="#precos">
           <span class="badge-dot" aria-hidden="true"></span>
-          <span>ReparoHub • <b>Cadastro de assistências</b></span>
+          <span>14 dias grátis • <b>cancele antes e nada é cobrado</b></span>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
 
       <h1 class="wordmark reveal">ReparoHub</h1>
 
-      <p class="tagline reveal">
-        Sua assistência técnica, organizada <span class="spec">do balcão à entrega.</span>
-      </p>
+      <p class="hero-title reveal">Sua assistência técnica organizada <span class="spec">do balcão à entrega.</span></p>
 
       <p class="lede reveal">
         Ordens de serviço, entrada e entrega com fotos e assinatura, orçamento pelo WhatsApp, agenda de visitas, estoque de peças e financeiro em um só lugar — pensado para a rotina real da bancada.
       </p>
 
       <div class="cta reveal">
-        <a class="btn btn-lg btn-light" href="https://app.reparohub.com/cadastro" data-reparohub-signup>Cadastrar minha assistência</a>
-        <a class="btn btn-lg btn-glass" href="#como-funciona">Ver o fluxo da OS</a>
+        <a class="btn btn-lg btn-light" href="#precos">Testar 14 dias grátis</a>
+        <a class="btn btn-lg btn-glass" href="#showcase">Ver o sistema</a>
       </div>
+      <p class="hero-note reveal">A partir de R$ 58,33/mês no plano anual. Cartão de crédito cadastrado no início; a primeira cobrança só acontece no fim do teste.</p>
 
       <ul class="pillars-row reveal" aria-label="Diferenciais da plataforma">
         <li>
@@ -155,6 +165,39 @@
             <span class="sc-prog" aria-hidden="true"></span>
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- Tour móvel (até 720px): uma tela real por vez, com legenda legível -->
+    <section class="m-tour" aria-labelledby="tour-title">
+      <h2 class="m-tour-title" id="tour-title">O sistema por dentro</h2>
+      <ul class="m-tour-track" tabindex="0" aria-label="Telas do ReparoHub. Deslize para o lado para ver as outras.">
+        <li id="tour-1">
+          <img src="assets/screens/painel-oficina-dark.png" alt="Painel da oficina com indicadores, visitas do dia e quadro de ordens de serviço por etapa" width="2160" height="1350" loading="lazy">
+          <h3>Painel &amp; OS</h3>
+          <p>Quadro por etapa, visitas do dia e indicadores da oficina.</p>
+        </li>
+        <li id="tour-2">
+          <img src="assets/screens/agenda-visitas-dark.png" alt="Agenda de visitas e fila de reparos com link de agendamento e previsões de conclusão" width="2160" height="1350" loading="lazy">
+          <h3>Agenda</h3>
+          <p>Visitas, link público de agendamento e previsões de conclusão.</p>
+        </li>
+        <li id="tour-3">
+          <img src="assets/screens/estoque-pecas-dark.png" alt="Estoque de peças com saldos, localização por gaveta, custo e movimentações" width="2160" height="1350" loading="lazy">
+          <h3>Estoque</h3>
+          <p>Peças por gaveta, saldo, custo e movimentações.</p>
+        </li>
+        <li id="tour-4">
+          <img src="assets/screens/financeiro-metricas-dark.png" alt="Financeiro com valor das OS, custos, resultado estimado, gráfico anual e exportação CSV" width="2160" height="1350" loading="lazy">
+          <h3>Financeiro</h3>
+          <p>Valor das OS, custos, resultado estimado e exportação em CSV.</p>
+        </li>
+      </ul>
+      <div class="m-tour-dots">
+        <a href="#tour-1" aria-label="Tela 1 de 4: Painel e OS" aria-current="true"></a>
+        <a href="#tour-2" aria-label="Tela 2 de 4: Agenda"></a>
+        <a href="#tour-3" aria-label="Tela 3 de 4: Estoque"></a>
+        <a href="#tour-4" aria-label="Tela 4 de 4: Financeiro"></a>
       </div>
     </section>
 
@@ -522,99 +565,138 @@
       </ol>
     </section>
 
-    <!-- Planos e preços (decisão do Gustavo em 15/12/2026) -->
-    <section class="section" id="planos" aria-labelledby="pricing-title">
+    <!-- Compromissos (credibilidade sem prova social inventada) -->
+    <section class="section" id="compromissos" aria-labelledby="trust-title">
       <header class="sec-head reveal">
-        <p class="eyebrow"><i aria-hidden="true"></i>Planos</p>
-        <h2 id="pricing-title">Um plano. Você escolhe o período.</h2>
-        <p class="sec-lede">Comece com 14 dias grátis. Depois, continue no período que fizer mais sentido para a sua assistência. O plano é o mesmo; muda só a forma de pagar.</p>
+        <p class="eyebrow"><i aria-hidden="true"></i>Compromissos</p>
+        <h2 id="trust-title">Seus dados continuam seus.</h2>
+        <p class="sec-lede">Regras claras sobre isolamento, exportação, cobrança e cancelamento, escritas antes de você assinar.</p>
+      </header>
+
+      <ul class="trust reveal">
+        <li>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <h3>Ambiente isolado por oficina</h3>
+          <p>Clientes, ordens de serviço, estoque e equipe ficam separados de outras assistências.</p>
+        </li>
+        <li>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <h3>Exportação quando quiser</h3>
+          <p>Cópia dos dados da assistência em JSON e relatório financeiro em CSV.</p>
+        </li>
+        <li>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <h3>Nada é apagado por atraso</h3>
+          <p>Pagamento atrasado tem 7 dias de tolerância. Depois, a conta fica somente leitura, com tudo preservado.</p>
+        </li>
+        <li>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <h3>Equipe com papéis</h3>
+          <p>Convite para Proprietário, Administrador ou Técnico. O técnico não acessa o financeiro.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Preços (valores finais de 16/12/2026) -->
+    <section class="section pricing" id="precos" aria-labelledby="pricing-title">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><i aria-hidden="true"></i>Preços</p>
+        <h2 id="pricing-title">Um plano completo. Você escolhe o período.</h2>
+        <p class="sec-lede">Todos os recursos em qualquer período. Teste 14 dias grátis e só pague se continuar.</p>
       </header>
 
       <ul class="plans reveal">
-        <li class="plan">
+        <li class="plan" data-plan="mensal">
           <h3>Mensal</h3>
           <p class="plan-price"><strong>R$ 79,90</strong><span>/mês</span></p>
-          <p class="plan-note">Cobrança a cada mês.</p>
+          <p class="plan-note">Cobrado a cada mês. Flexibilidade total.</p>
+          <div class="plan-cta">
+            <a class="btn btn-light" href="https://app.reparohub.com/cadastro?plano=mensal&amp;modo=teste" data-reparohub-signup data-plano="mensal" data-modo="teste">Testar 14 dias grátis<span class="sr-only"> no plano Mensal</span></a>
+            <a class="btn btn-glass" href="https://app.reparohub.com/cadastro?plano=mensal&amp;modo=assinar" data-reparohub-signup data-plano="mensal" data-modo="assinar">Assinar agora<span class="sr-only"> o plano Mensal</span></a>
+          </div>
+          <p class="plan-micro">No teste: R$ 0 hoje, 1ª cobrança no fim dos 14 dias.</p>
         </li>
-        <li class="plan">
+        <li class="plan" data-plan="trimestral">
           <h3>Trimestral</h3>
           <p class="plan-price"><strong>R$ 199,90</strong><span>/trimestre</span></p>
-          <p class="plan-note">Equivale a cerca de R$ 66,63/mês. <b>Economize 16%.</b></p>
+          <p class="plan-note">≈ R$ 66,63/mês. <b>Economize 16%.</b></p>
+          <div class="plan-cta">
+            <a class="btn btn-light" href="https://app.reparohub.com/cadastro?plano=trimestral&amp;modo=teste" data-reparohub-signup data-plano="trimestral" data-modo="teste">Testar 14 dias grátis<span class="sr-only"> no plano Trimestral</span></a>
+            <a class="btn btn-glass" href="https://app.reparohub.com/cadastro?plano=trimestral&amp;modo=assinar" data-reparohub-signup data-plano="trimestral" data-modo="assinar">Assinar agora<span class="sr-only"> o plano Trimestral</span></a>
+          </div>
+          <p class="plan-micro">No teste: R$ 0 hoje, 1ª cobrança no fim dos 14 dias.</p>
         </li>
-        <li class="plan is-best">
+        <li class="plan is-best" data-plan="anual">
           <h3>Anual</h3>
           <p class="plan-tag">Melhor custo-benefício</p>
           <p class="plan-price"><strong>R$ 699,90</strong><span>/ano</span></p>
-          <p class="plan-note">Equivale a cerca de R$ 58,33/mês. <b>Economize 27%.</b></p>
+          <p class="plan-note">≈ R$ 58,33/mês. <b>Economize 27%.</b></p>
+          <div class="plan-cta">
+            <a class="btn btn-light" href="https://app.reparohub.com/cadastro?plano=anual&amp;modo=teste" data-reparohub-signup data-plano="anual" data-modo="teste">Testar 14 dias grátis<span class="sr-only"> no plano Anual</span></a>
+            <a class="btn btn-glass" href="https://app.reparohub.com/cadastro?plano=anual&amp;modo=assinar" data-reparohub-signup data-plano="anual" data-modo="assinar">Assinar agora<span class="sr-only"> o plano Anual</span></a>
+          </div>
+          <p class="plan-micro">No teste: R$ 0 hoje, 1ª cobrança no fim dos 14 dias.</p>
         </li>
       </ul>
 
-      <div class="plans-foot reveal">
-        <a class="btn btn-lg btn-light" href="https://app.reparohub.com/cadastro" data-reparohub-signup>Cadastrar minha assistência</a>
-        <p>14 dias grátis, contados a partir do pedido de cadastro, sem cartão. O acesso é liberado depois da configuração da assistência.</p>
-        <p>Pagamento por cartão de crédito; PIX Automático assim que disponível. Renovação automática. Cancele quando quiser: o acesso continua até o fim do período pago.</p>
+      <div class="included reveal">
+        <h3>Incluso em todos os períodos</h3>
+        <ul>
+          <li>Ordens de serviço por etapa, etiqueta de bancada e busca por OS, cliente, telefone ou série/IMEI</li>
+          <li>Checklist, fotos e assinatura na entrada e na entrega</li>
+          <li>Orçamento por link no WhatsApp, sem o cliente criar conta</li>
+          <li>Agenda de visitas com link público</li>
+          <li>Estoque de peças por gaveta com alerta de estoque baixo</li>
+          <li>Financeiro com lucro estimado e exportação em CSV</li>
+          <li>Equipe por convite com papéis definidos</li>
+          <li>Garantia configurável com termo</li>
+        </ul>
       </div>
+
+      <ul class="pricing-terms reveal">
+        <li><b>Teste grátis com cartão.</b> Cadastre o cartão no início; a primeira cobrança acontece no fim dos 14 dias. Cancele antes e nada é cobrado.</li>
+        <li><b>Assinar agora.</b> Sem período de teste: o primeiro período é cobrado na hora.</li>
+        <li><b>Pagamento.</b> Cartão de crédito. PIX Automático em breve. Renovação automática; cancele quando quiser e o acesso segue até o fim do período pago.</li>
+        <li><b>Arrependimento.</b> Até 7 dias após a primeira cobrança paga, você pode desistir e pedir a devolução do valor.</li>
+      </ul>
     </section>
 
-    <!-- Seção de cadastro (fluxo de autocadastro no app) -->
-    <section class="section" id="lista-de-espera" aria-labelledby="waitlist-title">
-      <div class="waitlist-wrap reveal">
-        <div class="waitlist-intro">
-          <p class="eyebrow"><i aria-hidden="true"></i>Cadastro de assistência</p>
-          <h2 id="waitlist-title">Vamos organizar a rotina da sua assistência?</h2>
-          <p>Inicie o cadastro da sua assistência no ReparoHub. A solicitação não libera o acesso imediatamente.</p>
-          <ul class="waitlist-perks">
-            <li>
-              <svg class="i" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-              Organize ordens de serviço e atendimentos
-            </li>
-            <li>
-              <svg class="i" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-              Tenha informações da sua assistência em um só lugar
-            </li>
-            <li>
-              <svg class="i" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-              Receba informações sobre a continuidade do cadastro
-            </li>
-          </ul>
-        </div>
-
-        <div class="waitlist-form">
-          <p>Crie sua conta e confirme seu e-mail para enviar os dados da assistência.</p>
-          <a class="btn btn-lg btn-light" href="https://app.reparohub.com/cadastro" data-reparohub-signup>Cadastrar minha assistência</a>
-          <p>O acesso será disponibilizado após a configuração da assistência.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ (Dúvidas Frequentes da Assistência) -->
+    <!-- FAQ -->
     <section class="section" id="duvidas" aria-labelledby="faq-title">
       <header class="sec-head reveal">
         <p class="eyebrow"><i aria-hidden="true"></i>Tira-Dúvidas</p>
         <h2 id="faq-title">Perguntas frequentes.</h2>
-        <p class="sec-lede">Transparência desde o primeiro dia sobre o que o produto é e o que está por vir.</p>
+        <p class="sec-lede">Teste, cobrança, cancelamento e o que acontece com os seus dados.</p>
       </header>
 
       <div class="faq reveal">
         <details>
-          <summary>Já posso usar o ReparoHub na minha assistência hoje?</summary>
-          <p>Estamos preparando o acesso para novas assistências. Clique em “Cadastrar minha assistência” acima para começar.</p>
+          <summary>Como funciona o teste grátis de 14 dias?</summary>
+          <p>Você escolhe o período (mensal, trimestral ou anual) e cadastra o cartão de crédito. Nada é cobrado no cadastro: a primeira cobrança acontece no fim dos 14 dias de teste. Se cancelar antes disso, nada é cobrado.</p>
         </details>
         <details>
-          <summary>Como funciona o teste grátis?</summary>
-          <p>Você usa o ReparoHub por 14 dias grátis, contados a partir do pedido de cadastro (no mínimo 3 dias após a liberação do acesso), sem cartão. Ao fim do teste não há cobrança automática: para continuar, a assistência escolhe um período: mensal, trimestral ou anual. Os valores estão na seção <a href="#planos">Planos</a>.</p>
+          <summary>Posso assinar sem passar pelo teste?</summary>
+          <p>Sim. Em cada período há o botão “Assinar agora”: o primeiro período é cobrado na hora e o acesso começa em seguida. Os valores estão em <a href="#precos">Preços</a>.</p>
+        </details>
+        <details>
+          <summary>Como eu começo?</summary>
+          <p>Escolha o período em <a href="#precos">Preços</a> e clique em “Testar 14 dias grátis”. Você cria sua conta e envia os dados da assistência. Depois da liberação, você cadastra o cartão e ganha 14 dias grátis; cancele antes do fim e nada é cobrado.</p>
         </details>
         <details>
           <summary>Quais são as formas de pagamento?</summary>
-          <p>Cartão de crédito; PIX Automático assim que disponível. A assinatura renova automaticamente ao fim de cada período.</p>
-        </details>
-        <details>
-          <summary>O que acontece se eu não pagar?</summary>
-          <p>Há 7 dias de tolerância com acesso normal. Depois disso, o sistema fica somente leitura: você continua consultando suas informações, mas não registra novas. Seus dados não são apagados.</p>
+          <p>Cartão de crédito. PIX Automático estará disponível em breve. A assinatura renova automaticamente ao fim de cada período.</p>
         </details>
         <details>
           <summary>Posso cancelar?</summary>
-          <p>Sim, quando quiser. O acesso continua até o fim do período já pago.</p>
+          <p>Sim, quando quiser. Durante o teste, cancelar antes do fim significa que nada é cobrado. Depois da primeira cobrança, o acesso continua até o fim do período já pago.</p>
+        </details>
+        <details>
+          <summary>E se eu me arrepender depois da primeira cobrança?</summary>
+          <p>Você tem 7 dias após a primeira cobrança paga para exercer o direito de arrependimento e pedir a devolução do valor. É só <a href="#contato">falar com a gente</a>.</p>
+        </details>
+        <details>
+          <summary>O que acontece se o pagamento atrasar?</summary>
+          <p>Há 7 dias de tolerância com acesso normal. Depois disso, a conta fica somente leitura: você continua consultando suas informações, mas não registra novas até regularizar. Seus dados nunca são apagados por falta de pagamento.</p>
         </details>
         <details>
           <summary>Para quem o ReparoHub foi pensado?</summary>
@@ -630,13 +712,78 @@
         </details>
         <details>
           <summary>Meus dados ficam separados de outras oficinas?</summary>
-          <p>Cada assistência opera em um ambiente isolado, com seus próprios clientes, ordens de serviço, estoque, equipe e cópia de dados em JSON, além de exportação financeira em CSV. A equipe entra por convite, com papel definido.</p>
+          <p>Cada assistência opera em um ambiente isolado, com seus próprios clientes, ordens de serviço, estoque, equipe e cópia de dados em JSON, além de exportação financeira em CSV.</p>
         </details>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="section" id="contato" aria-labelledby="contact-title">
+      <div class="contact-wrap reveal">
+        <div class="contact-intro">
+          <p class="eyebrow"><i aria-hidden="true"></i>Contato</p>
+          <h2 id="contact-title">Fale com a gente.</h2>
+          <p>Dúvidas sobre planos, cobrança ou se o ReparoHub serve para a rotina da sua assistência? Mande uma mensagem.</p>
+          <ul class="contact-info">
+            <li>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <div><span>E-mail</span><a href="mailto:contato@reparohub.com">contato@reparohub.com</a></div>
+            </li>
+            <li>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <div><span>Endereço</span><address>Rua Doutor Zoni, 208, Centro, Rio Branco do Sul/PR, CEP 83540-120</address></div>
+            </li>
+            <li>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div><span>Atendimento</span><p>Segunda a sexta, 9h às 18h (horário de Brasília); resposta em até 2 dias úteis.</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="c-nome">Nome</label>
+            <input id="c-nome" name="nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="c-nome-erro">
+            <p class="field-error" id="c-nome-erro"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-email">E-mail</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" maxlength="160" required aria-describedby="c-email-erro">
+              <p class="field-error" id="c-email-erro"></p>
+            </div>
+            <div class="field">
+              <label for="c-whatsapp">WhatsApp <span class="opt">(opcional)</span></label>
+              <input id="c-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(41) 99999-9999" aria-describedby="c-whatsapp-erro">
+              <p class="field-error" id="c-whatsapp-erro"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-mensagem">Mensagem</label>
+            <textarea id="c-mensagem" name="mensagem" rows="5" maxlength="2000" required aria-describedby="c-mensagem-erro"></textarea>
+            <p class="field-error" id="c-mensagem-erro"></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="c-website">Deixe este campo em branco</label>
+            <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field field-check">
+            <input id="c-politica" name="politicaLida" type="checkbox" required aria-describedby="c-politica-erro">
+            <label for="c-politica">Li a <a href="https://app.reparohub.com/privacidade" data-reparohub-privacy-link target="_blank" rel="noopener">Política de Privacidade</a> e sei como meus dados de contato serão usados para responder esta mensagem.</label>
+            <p class="field-error" id="c-politica-erro"></p>
+          </div>
+          <button class="btn btn-lg btn-light" type="submit">Enviar mensagem</button>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- Rodapé Oficial -->
+  <!-- CTA fixo no celular; some quando hero, preços, contato ou rodapé estão visíveis -->
+  <div class="m-cta is-hidden" id="m-cta">
+    <a class="btn btn-light" href="#precos">Testar 14 dias grátis</a>
+  </div>
+
   <footer class="foot">
     <div class="foot-top">
       <div class="foot-brand">
@@ -648,26 +795,31 @@
       </div>
       <nav class="foot-cols" aria-label="Links do rodapé">
         <div>
-          <h3>Navegação</h3>
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#showcase">O Sistema</a>
+          <h3>Produto</h3>
           <a href="#recursos">Recursos</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#precos">Preços</a>
           <a href="#duvidas">Dúvidas</a>
         </div>
         <div>
-          <h3>Oficinas</h3>
-          <a href="#planos">Planos</a>
-          <a href="#lista-de-espera">Cadastro</a>
+          <h3>Conta</h3>
+          <a href="#precos">Testar 14 dias grátis</a>
           <a href="https://app.reparohub.com/login" data-reparohub-login>Entrar</a>
-          <a href="https://app.reparohub.com/privacidade" data-reparohub-privacy-link target="_blank" rel="noopener">Privacidade</a>
-          <a href="https://app.reparohub.com/termos" data-reparohub-terms target="_blank" rel="noopener">Termos de uso</a>
+        </div>
+        <div>
+          <h3>Suporte</h3>
+          <a href="#contato">Fale com a gente</a>
+          <a href="mailto:contato@reparohub.com">contato@reparohub.com</a>
         </div>
       </nav>
     </div>
     <div class="foot-bottom">
-      <span>ReparoHub &copy; 2026. Todos os direitos reservados.</span>
-      <span>Gestão para assistências técnicas, do balcão à entrega.</span>
-      <span>34.259.817 GUSTAVO CANONICA DA SILVEIRA · CNPJ 34.259.817/0001-09 · Rua Doutor Zoni, 208, Centro, Rio Branco do Sul/PR, CEP 83540-120 · <a href="mailto:contato@reparohub.com">contato@reparohub.com</a></span>
+      <p>© 2026 ReparoHub · operado por Gustavo Canonica da Silveira (MEI) · CNPJ 34.259.817/0001-09</p>
+      <nav class="foot-legal" aria-label="Links legais">
+        <a href="https://app.reparohub.com/termos" data-reparohub-terms target="_blank" rel="noopener">Termos de uso</a>
+        <a href="https://app.reparohub.com/privacidade" data-reparohub-privacy-link target="_blank" rel="noopener">Privacidade</a>
+        <a href="#contato">Contato</a>
+      </nav>
     </div>
   </footer>
 </body>
