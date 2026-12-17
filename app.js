@@ -2,6 +2,24 @@
 'use strict';
 document.documentElement.classList.add('js');
 
+function attribution(params) {
+  const result = {};
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid"]) {
+    const values = params.getAll(key);
+    if (values.length !== 1) continue;
+    const value = values[0];
+    const utm = key.startsWith('utm_');
+    if (!(utm ? /^[a-z0-9][a-z0-9_-]{0,79}$/i : /^[a-z0-9_-]{6,256}$/i).test(value)) continue;
+    // Reject phone/document numbers, including separated digits, and labelled personal fields.
+    if (!/[a-z]/i.test(value) || (!utm && !/\d/.test(value))
+      || /(?:^|[-_])(?:at|arroba|gmail|hotmail|outlook|yahoo)(?:[-_]|$)/i.test(value)
+      || /(?:\d[-_]*){8}/.test(value)
+      || /(?:^|[-_])(?:cpf|cnpj|phone|tel|whatsapp|email|nome|cep)(?:[-_]|$)/i.test(value)) continue;
+    result[key] = value;
+  }
+  return Object.keys(result).length ? result : undefined;
+}
+
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -230,10 +248,14 @@ document.addEventListener('DOMContentLoaded', () => {
   setAppLinks('data-reparohub-privacy-link', '/privacidade');
   setAppLinks('data-reparohub-terms', '/termos');
   // Cadastro leva plano e modo escolhidos: /cadastro?plano=mensal|trimestral|anual&modo=teste|assinar
+  const campaign = attribution(new URLSearchParams(location.search));
   $$('[data-reparohub-signup]').forEach((link) => {
     const url = new URL('/cadastro', appUrl);
     if (link.dataset.plano) url.searchParams.set('plano', link.dataset.plano);
     if (link.dataset.modo) url.searchParams.set('modo', link.dataset.modo);
+    if (url.origin === 'https://app.reparohub.com') {
+      for (const [key, value] of Object.entries(campaign || {})) url.searchParams.set(key, value);
+    }
     link.href = url.href;
   });
 

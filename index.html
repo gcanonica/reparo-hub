@@ -22,7 +22,156 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="showcase.css">
   <link rel="stylesheet" href="showcase-bento.css">
+  <meta name="ga4-measurement-id" content="">
+  <meta name="referrer" content="strict-origin">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://reparohub.com/#organization",
+      "name": "ReparoHub",
+      "url": "https://reparohub.com/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ReparoHub",
+      "url": "https://reparohub.com/",
+      "applicationCategory": "BusinessApplication",
+      "publisher": {
+        "@id": "https://reparohub.com/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Mensal",
+          "price": "79.90",
+          "priceCurrency": "BRL",
+          "url": "https://reparohub.com/#precos"
+        },
+        {
+          "@type": "Offer",
+          "name": "Trimestral",
+          "price": "199.90",
+          "priceCurrency": "BRL",
+          "url": "https://reparohub.com/#precos"
+        },
+        {
+          "@type": "Offer",
+          "name": "Anual",
+          "price": "699.90",
+          "priceCurrency": "BRL",
+          "url": "https://reparohub.com/#precos"
+        },
+        {
+          "@type": "Offer",
+          "name": "Teste grátis de 14 dias",
+          "price": "0.00",
+          "priceCurrency": "BRL",
+          "url": "https://reparohub.com/#precos"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como funciona o teste grátis de 14 dias?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Você escolhe o período (mensal, trimestral ou anual) e cadastra o cartão de crédito. Nada é cobrado no cadastro: a primeira cobrança acontece no fim dos 14 dias de teste. Se cancelar antes disso, nada é cobrado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso assinar sem passar pelo teste?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Em cada período há o botão “Assinar agora”: o primeiro período é cobrado na hora e o acesso começa em seguida. Os valores estão em Preços."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como eu começo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Escolha o período em Preços e clique em “Testar 14 dias grátis”. Você cria sua conta e envia os dados da assistência. Depois da liberação, você cadastra o cartão e ganha 14 dias grátis; cancele antes do fim e nada é cobrado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais são as formas de pagamento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cartão de crédito. PIX Automático estará disponível em breve. A assinatura renova automaticamente ao fim de cada período."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso cancelar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, quando quiser. Durante o teste, cancelar antes do fim significa que nada é cobrado. Depois da primeira cobrança, o acesso continua até o fim do período já pago."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E se eu me arrepender depois da primeira cobrança?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Você tem 7 dias após a primeira cobrança paga para exercer o direito de arrependimento e pedir a devolução do valor. É só falar com a gente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que acontece se o pagamento atrasar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Há 7 dias de tolerância com acesso normal. Depois disso, a conta fica somente leitura: você continua consultando suas informações, mas não registra novas até regularizar. Seus dados nunca são apagados por falta de pagamento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Para quem o ReparoHub foi pensado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para donos e técnicos de assistências técnicas (celulares, notebooks, computadores, videogames e eletrônicos) que querem controlar balcão, visitas, bancada, estoque e financeiro sem planilhas soltas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O cliente precisa criar conta para aprovar orçamento ou agendar visita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Você pode enviar um link público pelo WhatsApp para o cliente aprovar ou recusar o orçamento, e outro link para agendar visita técnica. Se quiser acompanhar o histórico de OS, o cliente também pode criar conta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso dar acesso à minha equipe sem expor o financeiro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Cada pessoa entra por convite com papel definido (Proprietário, Administrador ou Técnico). O técnico acompanha ordens de serviço, agenda e estoque sem acessar o módulo financeiro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Meus dados ficam separados de outras oficinas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada assistência opera em um ambiente isolado, com seus próprios clientes, ordens de serviço, estoque, equipe e cópia de dados em JSON, além de exportação financeira em CSV."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script src="app.js" defer></script>
+  <script src="consent.js" defer></script>
+  <script src="analytics.js" defer></script>
   <script src="showcase.js" defer></script>
   <script src="showcase-bento.js" defer></script>
 </head>
@@ -52,7 +201,7 @@
     </nav>
     <div class="nav-end">
       <a class="btn btn-sm btn-glass nav-login" href="https://app.reparohub.com/login" data-reparohub-login>Entrar</a>
-      <a class="btn btn-sm btn-light nav-trial" href="#precos">Testar grátis</a>
+      <a class="btn btn-sm btn-light nav-trial" href="https://app.reparohub.com/planos">Testar grátis</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-toggle-close" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -70,14 +219,14 @@
     <!-- Hero Section -->
     <section class="hero" id="top">
       <div class="reveal">
-        <a class="badge" href="#precos">
+        <a class="badge" href="https://app.reparohub.com/planos">
           <span class="badge-dot" aria-hidden="true"></span>
           <span><b>14 dias grátis</b> para testar</span>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
 
-      <h1 class="wordmark reveal">ReparoHub</h1>
+      <h1 class="wordmark reveal"><span class="sr-only">Sistema de Ordem de Serviço e Gestão para Assistências Técnicas — </span>ReparoHub</h1>
 
       <p class="hero-title reveal">Sua assistência técnica organizada <span class="spec">do balcão à entrega.</span></p>
 
@@ -86,7 +235,7 @@
       </p>
 
       <div class="cta reveal">
-        <a class="btn btn-lg btn-light" href="#precos">Testar 14 dias grátis</a>
+        <a class="btn btn-lg btn-light" href="https://app.reparohub.com/planos">Testar 14 dias grátis</a>
         <a class="btn btn-lg btn-glass" href="#showcase">Ver o sistema</a>
       </div>
 
@@ -663,11 +812,11 @@
         </details>
         <details>
           <summary>Posso assinar sem passar pelo teste?</summary>
-          <p>Sim. Em cada período há o botão “Assinar agora”: o primeiro período é cobrado na hora e o acesso começa em seguida. Os valores estão em <a href="#precos">Preços</a>.</p>
+          <p>Sim. Depois do cadastro, na tela de assinatura, escolha “Assinar agora”: o primeiro período é cobrado na hora.</p>
         </details>
         <details>
           <summary>Como eu começo?</summary>
-          <p>Escolha o período em <a href="#precos">Preços</a> e clique em “Testar 14 dias grátis”. Você cria sua conta e envia os dados da assistência. Depois da liberação, você cadastra o cartão e ganha 14 dias grátis; cancele antes do fim e nada é cobrado.</p>
+          <p>Escolha um plano em <a href="https://app.reparohub.com/planos">Planos</a> e preencha o cadastro. Depois de confirmar o e-mail e da liberação, você cadastra o cartão e ganha 14 dias grátis; cancele antes do fim e nada é cobrado.</p>
         </details>
         <details>
           <summary>Quais são as formas de pagamento?</summary>
@@ -768,7 +917,7 @@
 
   <!-- CTA fixo no celular; some quando hero, preços, contato ou rodapé estão visíveis -->
   <div class="m-cta is-hidden" id="m-cta">
-    <a class="btn btn-light" href="#precos">Testar 14 dias grátis</a>
+    <a class="btn btn-light" href="https://app.reparohub.com/planos">Testar 14 dias grátis</a>
   </div>
 
   <footer class="foot">
@@ -790,7 +939,7 @@
         </div>
         <div>
           <h3>Conta</h3>
-          <a href="#precos">Testar 14 dias grátis</a>
+          <a href="https://app.reparohub.com/planos">Testar 14 dias grátis</a>
           <a href="https://app.reparohub.com/login" data-reparohub-login>Entrar</a>
         </div>
         <div>
