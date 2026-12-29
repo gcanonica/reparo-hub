@@ -337,6 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         done();
+        window.dispatchEvent(new Event('reparohub-lead'));
       } catch {
         // Endpoint indisponível (rede, 404, 5xx): mensagem preservada no formulário e e-mail como alternativa
         const subject = encodeURIComponent(`Contato pelo site: ${payload.nome}`);

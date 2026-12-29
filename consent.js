@@ -2,16 +2,21 @@
   'use strict';
   const id = document.querySelector('meta[name="ga4-measurement-id"]')?.content;
   if (!/^G-[A-Z0-9]{10}$/.test(id || '')) return;
-  const key = 'reparohub-analytics-v1';
+  // v2: the choice now covers Clarity too, so a v1 answer (GA only) is asked again.
+  const key = 'reparohub-analytics-v2';
+  let unsaved = null;
   const read = () => {
+    if (unsaved) return unsaved;
     try { return localStorage.getItem(key); } catch { return null; }
   };
   const allowed = () => read() === 'accepted';
-  window.reparoHubConsent = { id, allowed };
+  const clarity = document.querySelector('meta[name="clarity-project-id"]')?.content || '';
+  const clarityId = /^[a-z0-9]{8,12}$/.test(clarity) ? clarity : '';
+  window.reparoHubConsent = { id, clarityId, allowed };
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-label', 'Preferências de cookies');
   dialog.style.cssText = 'position:fixed;inset:auto 1rem 1rem;max-width:32rem;margin:auto;padding:1.25rem;border:0;border-radius:1rem;z-index:9999';
-  dialog.innerHTML = '<p>Podemos usar cookies do Google Analytics para medir visitas ao site? Você pode mudar sua escolha no rodapé.</p>' +
+  dialog.innerHTML = '<p>Podemos usar cookies do Google Analytics e do Microsoft Clarity para medir visitas e melhorar o site? O Clarity grava a navegação nesta página (cliques e rolagem), sem o que você digita no formulário. Você pode mudar sua escolha no rodapé.</p>' +
     '<button type="button" value="accepted">Aceitar</button> <button type="button" value="rejected">Rejeitar</button>';
   const preferences = document.createElement('button');
   preferences.type = 'button';
@@ -33,12 +38,15 @@
     const choice = event.target.value;
     try {
       localStorage.setItem(key, choice);
-      if (read() !== choice) throw new Error();
+      if (localStorage.getItem(key) !== choice) throw new Error();
     } catch {
-      window['ga-disable-' + id] = true;
+      // Not saved: deny in memory and stop every tool already running on this page.
+      unsaved = 'rejected';
+      update();
       dialog.querySelector('p').textContent = 'Não foi possível salvar sua escolha. Estatísticas desativadas nesta página.';
       return;
     }
+    unsaved = null;
     dialog.close();
     update();
   };

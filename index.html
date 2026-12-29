@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="showcase.css">
   <link rel="stylesheet" href="showcase-bento.css">
   <meta name="ga4-measurement-id" content="">
+  <meta name="clarity-project-id" content="">
   <meta name="referrer" content="strict-origin">
   <script type="application/ld+json">
 {
@@ -89,7 +90,7 @@
           "name": "Posso assinar sem passar pelo teste?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. Em cada período há o botão “Assinar agora”: o primeiro período é cobrado na hora e o acesso começa em seguida. Os valores estão em Preços."
+            "text": "Sim. Depois do cadastro, na tela de assinatura, escolha “Assinar agora”: o primeiro período é cobrado na hora."
           }
         },
         {
@@ -97,7 +98,7 @@
           "name": "Como eu começo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Escolha o período em Preços e clique em “Testar 14 dias grátis”. Você cria sua conta e envia os dados da assistência. Depois da liberação, você cadastra o cartão e ganha 14 dias grátis; cancele antes do fim e nada é cobrado."
+            "text": "Escolha um plano em Planos e preencha o cadastro. Depois de confirmar o e-mail e da liberação, você cadastra o cartão e ganha 14 dias grátis; cancele antes do fim e nada é cobrado."
           }
         },
         {
@@ -685,8 +686,8 @@
     <section class="section" id="como-funciona" aria-labelledby="flow-title">
       <header class="sec-head reveal">
         <p class="eyebrow"><i aria-hidden="true"></i>Fluxo Contínuo</p>
-        <h2 id="flow-title">Um caminho claro para cada equipamento.</h2>
-        <p class="sec-lede">Sem etapas burocráticas inúteis. Apenas o que protege sua assistência e melhora a experiência de quem confia em você.</p>
+        <h2 id="flow-title">Do balcão à bancada, tudo conectado.</h2>
+        <p class="sec-lede">No computador, organize as ordens de serviço. No celular, fotografe o equipamento e colete a assinatura do cliente na entrada e na entrega. Tudo na mesma OS.</p>
       </header>
 
       <ol class="steps reveal">
@@ -876,7 +877,7 @@
           </ul>
         </div>
 
-        <form class="contact-form" id="contact-form" novalidate>
+        <form class="contact-form" id="contact-form" novalidate data-clarity-mask="true">
           <div class="field">
             <label for="c-nome">Nome</label>
             <input id="c-nome" name="nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="c-nome-erro">
