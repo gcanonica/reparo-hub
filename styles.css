@@ -170,11 +170,14 @@ svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-widt
 
 /* ---------- reveal on scroll ---------- */
 .js .reveal {
-  opacity: 0; transform: translateY(26px); filter: blur(6px);
-  transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease);
+  opacity: 0; transform: translateY(26px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
   transition-delay: var(--d, 0s);
 }
-.js .reveal.in { opacity: 1; transform: none; filter: none; }
+.js .reveal.in { opacity: 1; transform: none; }
+/* Hero: CSS-only entrance, so the first screen never waits for the script (LCP). */
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+.js #top .reveal { opacity: 1; transform: none; transition: none; animation: rise .8s var(--ease) both; animation-delay: calc(var(--d, 0s) * .5); }
 
 /* ---------- hero ---------- */
 .hero {
@@ -487,9 +490,8 @@ h2 { font-weight: 400; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; l
   position: fixed; left: 20px; bottom: 20px; z-index: 120;
   width: min(420px, calc(100% - 40px)); max-height: 70dvh; overflow: auto;
   padding: 20px; border-radius: 18px; color: var(--text);
-  background: rgba(10, 12, 16, .94); border: 1px solid var(--line2);
+  background: rgba(10, 12, 16, .97); border: 1px solid var(--line2);
   box-shadow: 0 18px 60px -12px rgba(0, 0, 0, .7), 0 0 0 1px rgba(37, 99, 235, .08);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   animation: ck-in .45s var(--ease) both;
 }
 .ck-banner[hidden] { display: none; }
@@ -515,7 +517,7 @@ h2 { font-weight: 400; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; l
   color: var(--text); background: #0a0c10; border: 1px solid var(--line2); border-radius: 20px;
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8);
 }
-.ck-dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
+.ck-dialog::backdrop { background: rgba(0, 0, 0, .75); }
 .ck-option {
   display: flex; align-items: flex-start; gap: 12px; margin: 12px 0; padding: 14px 16px;
   border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; color: var(--muted); line-height: 1.5;

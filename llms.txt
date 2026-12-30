@@ -1,0 +1,32 @@
+# ReparoHub
+
+> ReparoHub é um sistema online (SaaS) de gestão para assistências técnicas no Brasil: ordens de serviço, fotos e assinatura do cliente na entrada e na entrega do equipamento, orçamento aprovado pelo cliente por link no WhatsApp, agenda de visitas técnicas, estoque de peças, equipe com permissões e financeiro. Funciona no navegador e tem aplicativo Android.
+
+Para quem é: donos e técnicos de assistências técnicas de celulares, notebooks, computadores, videogames e eletrônicos, que atendem no balcão, fazem visitas ou as duas coisas.
+
+## Recursos
+
+- Ordem de serviço do balcão à entrega, com etapas (em análise, aguardando aprovação, em reparo, aguardando peças, pronto, entregue) e alerta de OS parada.
+- Entrada e entrega do equipamento com fotos e assinatura do cliente no celular; comprovante em PDF e etiqueta da OS.
+- Orçamento enviado por link no WhatsApp; o cliente aprova ou recusa sem criar conta.
+- Agenda de visitas técnicas com link público de agendamento para o cliente, lembretes por notificação para a equipe, rota do dia e marcação de chegada e saída.
+- Estoque de peças com saldo, localização e custo.
+- Equipe por convite com papéis (Proprietário, Administrador, Técnico); o técnico não vê o financeiro.
+- Financeiro com valor das OS, custos, resultado e exportação CSV.
+- Dados de cada assistência isolados, com cópia em JSON.
+
+## Planos e preços (BRL)
+
+- Mensal: R$ 79,90 por mês.
+- Trimestral: R$ 199,90 a cada 3 meses.
+- Anual: R$ 699,90 por ano.
+- Todos os planos têm todos os recursos. Teste grátis de 14 dias com cartão de crédito; nada é cobrado se cancelar antes do fim.
+- Pagamento por cartão de crédito (PIX Automático em breve). Cancelamento a qualquer momento; 7 dias de arrependimento após a primeira cobrança.
+
+## Links
+
+- [Site](https://reparohub.com/): apresentação, recursos, preços e perguntas frequentes.
+- [Planos e cadastro](https://app.reparohub.com/planos): escolher o plano e criar a conta.
+- [Política de privacidade](https://app.reparohub.com/privacidade)
+- [Termos de uso](https://app.reparohub.com/termos)
+- Contato: contato@reparohub.com
