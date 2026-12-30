@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  // Own visits: open reparohub.com/?interno=1 once in each browser (?interno=0 undoes it). They are marked
-  // traffic_type=internal in GA4 and skip Clarity and the cookieless counter.
+  // Own visits: open reparohub.com/?interno=1 once in each browser (?interno=0 undoes it). Such a browser loads
+  // none of the tools: GA4 traffic_type marking still let page views through, so not loading is the exact way.
   const INTERNAL_KEY = 'reparohub-internal';
   const internalFlag = new URLSearchParams(location.search).get('interno');
   let internal = false;
@@ -71,7 +71,7 @@
       }
       window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
     }
-    if (window['ga-disable-' + id]) return;
+    if (window['ga-disable-' + id] || internal) return;
     if (started) return gtag('consent', 'update', { analytics_storage: 'granted' });
     started = true;
     window.dataLayer = window.dataLayer || [];
@@ -84,7 +84,6 @@
       page_referrer: pageReferrer(),
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      ...(internal ? { traffic_type: 'internal' } : {}),
     });
     const script = document.createElement('script');
     script.async = true;

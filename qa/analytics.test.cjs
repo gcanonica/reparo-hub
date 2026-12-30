@@ -21,7 +21,7 @@ async function open(t, query = '', init) {
     if (url.pathname === '/') {
       const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8')
         .replace(/ga4-measurement-id" content="[^"]*"/, 'ga4-measurement-id" content="G-0123456789"')
-        .replace('clarity-project-id" content=""', 'clarity-project-id" content="abcde12345"')
+        .replace(/clarity-project-id" content="[^"]*"/, 'clarity-project-id" content="abcde12345"')
         .replace('cf-beacon-token" content=""', 'cf-beacon-token" content="0123456789abcdef0123456789abcdef"');
       return route.fulfill({ contentType: 'text/html', body: html });
     }
@@ -47,11 +47,12 @@ test('only the cookieless counter loads before consent and a v1 (GA only) answer
   assert.deepEqual(external.filter(url => !cookieless(url)), []);
 });
 
-test('internal visits: flagged in GA4, no Clarity, no cookieless counter', async t => {
+test('internal visits load no tool at all', async t => {
   const { page, external, layer, choose } = await open(t, '?interno=1');
   await choose('accepted');
   assert.equal(await page.evaluate(() => location.search), '');
-  assert.match((await layer()).find(entry => entry.startsWith('["config"')), /"traffic_type":"internal"/);
+  assert.deepEqual(await layer(), []);
+  assert.ok(!external.some(url => url.includes('googletagmanager')));
   assert.ok(!external.some(url => url.includes('clarity.ms') || cookieless(url)));
 });
 
