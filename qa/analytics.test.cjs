@@ -31,8 +31,16 @@ async function open(t, query = '', init) {
   await page.goto('https://reparohub.com/' + query);
   const layer = () => page.evaluate(() => (window.dataLayer || []).map(a => JSON.stringify([...a])));
   const clarity = () => page.evaluate(() => (window.clarity?.q || []).map(a => JSON.stringify([...a])));
-  const choose = value => page.click(`dialog [value=${value}]`);
-  const preferences = () => page.evaluate(() => document.querySelector('footer button:last-of-type').click());
+  // The first answer comes from the banner; later ones from the preferences dialog (checkbox + save).
+  const choose = async value => {
+    if (await page.locator('.ck-banner:not([hidden])').count()) {
+      return page.click(`.ck-banner [data-consent=${value === 'accepted' ? 'accept' : 'reject'}]`);
+    }
+    if (value === 'rejected') return page.click('.ck-dialog [data-consent=reject]');
+    await page.check('#ck-analytics');
+    return page.click('.ck-dialog [data-consent=save]');
+  };
+  const preferences = () => page.click('.ck-settings');
   return { page, errors, external, layer, clarity, choose, preferences };
 }
 
@@ -40,9 +48,9 @@ const cookieless = url => url.startsWith('https://static.cloudflareinsights.com/
 
 test('only the cookieless counter loads before consent and a v1 (GA only) answer is asked again', async t => {
   const { page, external, choose } = await open(t, '', () => localStorage.setItem('reparohub-analytics-v1', 'accepted'));
-  assert.equal(await page.locator('dialog[open]').count(), 1);
+  assert.equal(await page.locator('.ck-banner:not([hidden])').count(), 1);
   assert.deepEqual(external, ['https://static.cloudflareinsights.com/beacon.min.js']);
-  assert.match(await page.locator('dialog p').textContent(), /Clarity grava a navegação/);
+  assert.match(await page.locator('.ck-banner p').textContent(), /Clarity grava cliques e rolagem, nunca o que você digita/);
   await choose('rejected');
   assert.deepEqual(external.filter(url => !cookieless(url)), []);
 });
@@ -123,9 +131,8 @@ test('a choice that cannot be saved stops tools already running', async t => {
   assert.ok(await page.evaluate(() => window['ga-disable-G-0123456789']));
   // Storage works again: a new acceptance is saved and turns the tools back on.
   await page.evaluate(() => { Storage.prototype.setItem = window.__set; });
-  await page.evaluate(() => document.querySelector('dialog').open || document.querySelector('footer button:last-of-type').click());
   await choose('accepted');
-  assert.equal(await page.locator('dialog[open]').count(), 0);
+  assert.equal(await page.locator('.ck-dialog[open]').count(), 0);
   assert.match((await clarity()).at(-1), /"consentv2"/);
 });
 

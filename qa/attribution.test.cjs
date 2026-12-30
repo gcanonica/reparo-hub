@@ -53,27 +53,28 @@ test('landing: cadastro, SEO e consentimento', async t => {
     acceptedAnswer:{'@type':'Answer', text:d.querySelector('p').textContent.trim()}
   }))));
   assert.equal(await page.locator('h1').textContent(), 'Sistema de Ordem de Serviço e Gestão para Assistências Técnicas — ReparoHub');
-  assert.equal(await page.locator('dialog[open]').count(), 0);
+  assert.equal(await page.locator('.ck-banner').count(), 0);
   configured = true;
   await page.goto(base + 'utm_source=x%40example.org&utm_term=tel-11999999999&gclid=12345678901&fbclid=%3Cscript%3E&utm_medium=a&utm_medium=b&utm_content=cpf_123-456-789-10&email=x');
   for (const [href] of await links()) assert.ok([...new URL(href).searchParams.keys()].every(k => ['plano','modo'].includes(k)));
   const hits = () => external.filter(u => u.includes('googletagmanager'));
   assert.equal(hits().length, 0);
-  await page.click('dialog [value=rejected]');
+  await page.click('.ck-banner [data-consent=reject]');
   await page.reload();
   assert.equal(hits().length, 0);
-  await page.evaluate(() => document.querySelector('footer button:last-of-type').click());
-  await Promise.all([page.waitForRequest('**/gtag/js?*', {timeout:3000}), page.click('dialog [value=accepted]')]);
+  await page.click('.ck-settings');
+  await page.check('#ck-analytics');
+  await Promise.all([page.waitForRequest('**/gtag/js?*', {timeout:3000}), page.click('.ck-dialog [data-consent=save]')]);
   assert.equal(hits().length, 1);
   assert.equal(await page.evaluate(() => JSON.stringify(window.dataLayer).includes('example.org')), false);
-  await page.evaluate(() => document.querySelector('footer button:last-of-type').click());
-  await page.click('dialog [value=rejected]');
+  await page.click('.ck-settings');
+  await page.click('.ck-dialog [data-consent=reject]');
   assert.ok(await page.evaluate(() => window['ga-disable-G-0123456789']));
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
   });
   await page.reload();
-  await page.click('dialog [value=accepted]');
+  await page.click('.ck-banner [data-consent=accept]');
   assert.equal(await page.evaluate(() => window.dataLayer), undefined);
   assert.equal(hits().length, 1);
   assert.deepEqual(errors, []);
