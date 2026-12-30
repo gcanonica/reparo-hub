@@ -22,7 +22,8 @@ test('landing: cadastro, SEO e consentimento', async t => {
     if (url.pathname === '/') {
       const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
       return route.fulfill({ contentType: 'text/html', body: configured
-        ? html.replace('ga4-measurement-id" content=""', 'ga4-measurement-id" content="G-0123456789"') : html });
+        ? html.replace(/ga4-measurement-id" content="[^"]*"/, 'ga4-measurement-id" content="G-0123456789"')
+        : html.replace(/ga4-measurement-id" content="[^"]*"/, 'ga4-measurement-id" content=""') });
     }
     return route.fulfill({ path: path.join(__dirname, '..', url.pathname) });
   });

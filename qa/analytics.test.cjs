@@ -20,7 +20,7 @@ async function open(t, query = '', init) {
     }
     if (url.pathname === '/') {
       const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8')
-        .replace('ga4-measurement-id" content=""', 'ga4-measurement-id" content="G-0123456789"')
+        .replace(/ga4-measurement-id" content="[^"]*"/, 'ga4-measurement-id" content="G-0123456789"')
         .replace('clarity-project-id" content=""', 'clarity-project-id" content="abcde12345"')
         .replace('cf-beacon-token" content=""', 'cf-beacon-token" content="0123456789abcdef0123456789abcdef"');
       return route.fulfill({ contentType: 'text/html', body: html });
