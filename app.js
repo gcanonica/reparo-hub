@@ -258,6 +258,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     link.href = url.href;
   });
+  // "Testar grátis" opens the plans page first; it keeps the campaign too (the app stores it on arrival).
+  $$('a[href="https://app.reparohub.com/planos"]').forEach((link) => {
+    const url = new URL('/planos', appUrl);
+    if (url.origin === 'https://app.reparohub.com') {
+      for (const [key, value] of Object.entries(campaign || {})) url.searchParams.set(key, value);
+    }
+    link.dataset.reparohubPlans = '';
+    link.href = url.href;
+  });
 
   /* ================= formulário de contato ================= */
   const form = $('#contact-form');

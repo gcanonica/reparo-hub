@@ -1,12 +1,15 @@
 (() => {
   'use strict';
-  const consent = window.reparoHubConsent;
-  if (!consent) return;
-  const { id, clarityId, allowed } = consent;
-  let started = false;
-  let clarityStarted = false;
-  let pricingSeen = false;
-  function gtag() { window.dataLayer.push(arguments); }
+  // Own visits: open reparohub.com/?interno=1 once in each browser (?interno=0 undoes it). They are marked
+  // traffic_type=internal in GA4 and skip Clarity and the cookieless counter.
+  const INTERNAL_KEY = 'reparohub-internal';
+  const internalFlag = new URLSearchParams(location.search).get('interno');
+  let internal = false;
+  try {
+    if (internalFlag === '1') localStorage.setItem(INTERNAL_KEY, '1');
+    if (internalFlag === '0') localStorage.removeItem(INTERNAL_KEY);
+    internal = localStorage.getItem(INTERNAL_KEY) === '1';
+  } catch { /* Storage blocked: counted as a regular visit. */ }
 
   // Only values from closed lists reach the tools: any free-text slug could be a name or a phone.
   // Add each new campaign name to CAMPAIGNS when it is created; the full set still goes to signup via app.js.
@@ -27,16 +30,37 @@
   function safeHash() {
     return /^#[a-z][a-z0-9-]{0,40}$/.test(location.hash) && document.getElementById(location.hash.slice(1)) ? location.hash : '';
   }
+  // Every visitor: clean the address bar (the signup links already carry the full campaign, app.js runs first on
+  // DOMContentLoaded) and load Cloudflare Web Analytics, which counts visits without cookies or personal data.
+  function measureEveryVisit() {
+    history.replaceState(history.state, '', location.pathname + campaignQuery() + safeHash());
+    const token = document.querySelector('meta[name="cf-beacon-token"]')?.content || '';
+    if (internal || !/^[a-f0-9]{32}$/.test(token)) return;
+    const beacon = document.createElement('script');
+    beacon.defer = true;
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.dataset.cfBeacon = JSON.stringify({ token });
+    document.head.append(beacon);
+  }
+  // Deferred scripts run before DOMContentLoaded (readyState is already "interactive"): always wait for it.
+  const onReady = run => document.readyState === 'complete' ? run() : document.addEventListener('DOMContentLoaded', run, { once: true });
+  onReady(measureEveryVisit);
+
+  const consent = window.reparoHubConsent;
+  if (!consent) return;
+  const { id, clarityId, allowed } = consent;
+  let started = false;
+  let clarityStarted = false;
+  let pricingSeen = false;
+  function gtag() { window.dataLayer.push(arguments); }
   const active = () => started && allowed() && !window['ga-disable-' + id];
+
   function pageReferrer() {
     try { return document.referrer ? new URL(document.referrer).origin + '/' : ''; } catch { return ''; }
   }
 
   function grant() {
-    // Clarity records the address bar itself, so drop everything else before any tool loads.
-    // Signup links already carry the full campaign (app.js runs first, on DOMContentLoaded).
-    history.replaceState(history.state, '', location.pathname + campaignQuery() + safeHash());
-    if (clarityId) {
+    if (clarityId && !internal) {
       if (!clarityStarted) {
         clarityStarted = true;
         window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
@@ -60,6 +84,7 @@
       page_referrer: pageReferrer(),
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      ...(internal ? { traffic_type: 'internal' } : {}),
     });
     const script = document.createElement('script');
     script.async = true;
@@ -110,6 +135,7 @@
     const target = event.target instanceof Element ? event.target : null;
     const signup = target?.closest('[data-reparohub-signup]');
     if (signup) return track('plan_cta_click', { plan: signup.dataset.plano || 'none' });
+    if (target?.closest('[data-reparohub-plans]')) return track('plan_cta_click', { plan: 'planos' });
     if (target?.closest('[data-reparohub-login]')) return track('login_click');
   });
   for (const type of ['click', 'keydown']) {
@@ -127,8 +153,5 @@
   window.addEventListener('reparohub-lead', () => track('generate_lead', { method: 'contact_form' }));
 
   window.addEventListener('reparohub-consent', apply);
-  // Deferred scripts run before DOMContentLoaded (readyState is already "interactive"): wait for it so app.js
-  // copies the full campaign into the signup links before the address bar is cleaned.
-  if (document.readyState === 'complete') apply();
-  else document.addEventListener('DOMContentLoaded', apply, { once: true });
+  onReady(apply);
 })();

@@ -21,7 +21,8 @@ async function open(t, query = '', init) {
     if (url.pathname === '/') {
       const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8')
         .replace('ga4-measurement-id" content=""', 'ga4-measurement-id" content="G-0123456789"')
-        .replace('clarity-project-id" content=""', 'clarity-project-id" content="abcde12345"');
+        .replace('clarity-project-id" content=""', 'clarity-project-id" content="abcde12345"')
+        .replace('cf-beacon-token" content=""', 'cf-beacon-token" content="0123456789abcdef0123456789abcdef"');
       return route.fulfill({ contentType: 'text/html', body: html });
     }
     return route.fulfill({ path: path.join(__dirname, '..', url.pathname) });
@@ -35,13 +36,23 @@ async function open(t, query = '', init) {
   return { page, errors, external, layer, clarity, choose, preferences };
 }
 
-test('nothing loads before consent and a v1 (GA only) answer is asked again', async t => {
+const cookieless = url => url.startsWith('https://static.cloudflareinsights.com/');
+
+test('only the cookieless counter loads before consent and a v1 (GA only) answer is asked again', async t => {
   const { page, external, choose } = await open(t, '', () => localStorage.setItem('reparohub-analytics-v1', 'accepted'));
   assert.equal(await page.locator('dialog[open]').count(), 1);
-  assert.deepEqual(external, []);
+  assert.deepEqual(external, ['https://static.cloudflareinsights.com/beacon.min.js']);
   assert.match(await page.locator('dialog p').textContent(), /Clarity grava a navegação/);
   await choose('rejected');
-  assert.deepEqual(external, []);
+  assert.deepEqual(external.filter(url => !cookieless(url)), []);
+});
+
+test('internal visits: flagged in GA4, no Clarity, no cookieless counter', async t => {
+  const { page, external, layer, choose } = await open(t, '?interno=1');
+  await choose('accepted');
+  assert.equal(await page.evaluate(() => location.search), '');
+  assert.match((await layer()).find(entry => entry.startsWith('["config"')), /"traffic_type":"internal"/);
+  assert.ok(!external.some(url => url.includes('clarity.ms') || cookieless(url)));
 });
 
 test('only known campaign values and section anchors reach the tools; signup links keep the full campaign', async t => {
@@ -55,6 +66,11 @@ test('only known campaign values and section anchors reach the tools; signup lin
   const signup = await page.locator('[data-plano="anual"]').getAttribute('href');
   assert.match(signup, /utm_term=ana_silva/);
   assert.match(signup, /gclid=Abc-1234/);
+  // "Testar grátis" goes through /planos and keeps the campaign as well.
+  for (const href of await page.locator('[data-reparohub-plans]').evaluateAll(links => links.map(link => link.href))) {
+    assert.match(href, /^https:\/\/app\.reparohub\.com\/planos\?utm_source=google&utm_medium=cpc&utm_campaign=rh-sp&utm_term=ana_silva&gclid=Abc-1234$/);
+  }
+  assert.ok(await page.locator('[data-reparohub-plans]').count() >= 5);
   assert.deepEqual(errors, []);
 });
 
@@ -92,7 +108,7 @@ test('reject after accept revokes both tools; accepting again grants both again'
   assert.equal((await clarity()).at(-1), '["consent",false]');
   await preferences();
   await choose('accepted');
-  assert.match((await layer()).at(-1), /"consent","update",\{"analytics_storage":"granted"\}/);
+  assert.match((await layer()).filter(entry => entry.startsWith('["consent"')).at(-1), /"consent","update",\{"analytics_storage":"granted"\}/);
   assert.match((await clarity()).at(-1), /"consentv2",\{"ad_Storage":"denied","analytics_Storage":"granted"\}/);
 });
 
@@ -122,12 +138,14 @@ test('events: pricing already on screen at consent, tour changes once, plan, FAQ
   await page.keyboard.press('ArrowRight');
   await page.evaluate(() => document.querySelector('.sc-tab[data-view="scheduling"]').click());
   await page.evaluate(() => { const a = document.querySelector('[data-plano="anual"]'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); });
+  await page.evaluate(() => { const a = document.querySelector('[data-reparohub-plans]'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); });
   await page.evaluate(() => document.querySelector('details summary').click());
   await page.evaluate(() => window.dispatchEvent(new Event('reparohub-lead')));
   await page.waitForTimeout(100);
   const events = (await layer()).filter(entry => entry.startsWith('["event"')).map(entry => JSON.parse(entry).slice(1));
   // tour_view and faq_open arrive asynchronously, so compare without order; each fires exactly once.
-  assert.deepEqual(events.map(([name]) => name).sort(), ['faq_open', 'generate_lead', 'plan_cta_click', 'tour_view', 'view_pricing']);
+  assert.deepEqual(events.map(([name]) => name).sort(), ['faq_open', 'generate_lead', 'plan_cta_click', 'plan_cta_click', 'tour_view', 'view_pricing']);
+  assert.deepEqual(events.filter(([name]) => name === 'plan_cta_click').map(([, params]) => params.plan), ['anual', 'planos']);
   assert.deepEqual(events.find(([name]) => name === 'tour_view')[1], { view: 'scheduling' });
   assert.deepEqual(events.find(([name]) => name === 'plan_cta_click')[1], { plan: 'anual' });
 });
