@@ -47,7 +47,7 @@ test('landing: cadastro, SEO e consentimento', async t => {
   assert.deepEqual(app.offers.map(o => [o['@type'],o.name,o.price,o.priceCurrency]), [
     ['Offer','Mensal','79.90','BRL'], ['Offer','Trimestral','199.90','BRL'],
     ['Offer','Anual','699.90','BRL'], ['Offer','Teste grátis de 14 dias','0.00','BRL']]);
-  assert.equal(faq.mainEntity.length, 11);
+  assert.equal(faq.mainEntity.length, 15);
   assert.deepEqual(faq.mainEntity, await page.locator('#duvidas details').evaluateAll(nodes => nodes.map(d => ({
     '@type':'Question', name:d.querySelector('summary').textContent.trim(),
     acceptedAnswer:{'@type':'Answer', text:d.querySelector('p').textContent.trim()}

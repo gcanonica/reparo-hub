@@ -14,13 +14,14 @@ Para quem é: donos e técnicos de assistências técnicas de celulares, noteboo
 - Equipe por convite com papéis (Proprietário, Administrador, Técnico); o técnico não vê o financeiro.
 - Financeiro com valor das OS, custos, resultado e exportação CSV.
 - Dados de cada assistência isolados, com cópia em JSON.
+- Ainda não emite nota fiscal (NFS-e) nem importa planilhas ou dados de outros sistemas; os dois módulos estão em produção.
 
 ## Planos e preços (BRL)
 
 - Mensal: R$ 79,90 por mês.
 - Trimestral: R$ 199,90 a cada 3 meses.
 - Anual: R$ 699,90 por ano.
-- Todos os planos têm todos os recursos. Teste grátis de 14 dias com cartão de crédito; nada é cobrado se cancelar antes do fim.
+- Todos os planos têm todos os recursos, com usuários, técnicos e ordens de serviço sem limite. Teste grátis de 14 dias com cartão de crédito; nada é cobrado se cancelar antes do fim.
 - Pagamento por cartão de crédito (PIX Automático em breve). Cancelamento a qualquer momento; 7 dias de arrependimento após a primeira cobrança.
 
 ## Links
